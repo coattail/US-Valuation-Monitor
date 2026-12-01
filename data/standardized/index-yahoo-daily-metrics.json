@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T10:56:21.786Z",
+  "generatedAt": "2026-12-01T17:30:47.625Z",
   "symbols": {
     "DIA": [
       {
@@ -1306,9 +1306,14 @@
         "date": "2026-11-30",
         "pe_ttm": 19.62,
         "pe_forward": 18.65,
-        "pb": null,
+        "pb": 5.2,
         "source": "wsj-latest",
-        "capturedAt": "2026-12-01T10:55:50.719Z"
+        "capturedAt": "2026-12-01T17:30:41.910Z",
+        "metricSources": {
+          "pe_ttm": "wsj-latest",
+          "pe_forward": "wsj-latest",
+          "pb": "ssga-official-latest"
+        }
       }
     ],
     "DRAM": [
@@ -2867,11 +2872,19 @@
       },
       {
         "date": "2026-11-27",
-        "source": "ishares-official-latest",
-        "capturedAt": "2026-12-01T10:56:14.552Z",
         "pe_ttm": 36.41,
         "pe_forward": null,
-        "pb": 6.6
+        "pb": 6.6,
+        "source": "ishares-official-latest",
+        "capturedAt": "2026-12-01T10:56:14.552Z"
+      },
+      {
+        "date": "2026-11-30",
+        "source": "ishares-official-latest",
+        "capturedAt": "2026-12-01T17:30:41.910Z",
+        "pe_ttm": 37.42,
+        "pe_forward": null,
+        "pb": 6.82
       }
     ],
     "IJH": [
@@ -3884,11 +3897,19 @@
       },
       {
         "date": "2026-11-27",
-        "source": "ishares-official-latest",
-        "capturedAt": "2026-12-01T10:56:14.552Z",
         "pe_ttm": 21.12,
         "pe_forward": null,
-        "pb": 2.61
+        "pb": 2.61,
+        "source": "ishares-official-latest",
+        "capturedAt": "2026-12-01T10:56:14.552Z"
+      },
+      {
+        "date": "2026-11-30",
+        "source": "ishares-official-latest",
+        "capturedAt": "2026-12-01T17:30:41.910Z",
+        "pe_ttm": 21.46,
+        "pe_forward": null,
+        "pb": 2.64
       }
     ],
     "IWM": [
@@ -4876,6 +4897,14 @@
           "pe_forward": "wsj-latest",
           "pb": "ishares-official-latest"
         }
+      },
+      {
+        "date": "2026-11-30",
+        "pe_ttm": null,
+        "pe_forward": null,
+        "pb": 2.03,
+        "source": "ishares-official-latest",
+        "capturedAt": "2026-12-01T17:30:41.910Z"
       }
     ],
     "QQQ": [
@@ -6708,11 +6737,19 @@
       },
       {
         "date": "2026-11-27",
-        "source": "ishares-official-latest",
-        "capturedAt": "2026-12-01T10:56:14.552Z",
         "pe_ttm": 30.74,
         "pe_forward": null,
-        "pb": 7.33
+        "pb": 7.33,
+        "source": "ishares-official-latest",
+        "capturedAt": "2026-12-01T10:56:14.552Z"
+      },
+      {
+        "date": "2026-11-30",
+        "source": "ishares-official-latest",
+        "capturedAt": "2026-12-01T17:30:41.910Z",
+        "pe_ttm": 32.33,
+        "pe_forward": null,
+        "pb": 7.69
       }
     ],
     "SPY": [
@@ -7975,11 +8012,19 @@
       },
       {
         "date": "2026-11-27",
-        "source": "ishares-official-latest",
-        "capturedAt": "2026-12-01T10:56:14.552Z",
         "pe_ttm": 26.1,
         "pe_forward": null,
-        "pb": 4.69
+        "pb": 4.69,
+        "source": "ishares-official-latest",
+        "capturedAt": "2026-12-01T10:56:14.552Z"
+      },
+      {
+        "date": "2026-11-30",
+        "source": "ishares-official-latest",
+        "capturedAt": "2026-12-01T17:30:41.910Z",
+        "pe_ttm": 26.55,
+        "pe_forward": null,
+        "pb": 4.78
       }
     ],
     "XLB": [
@@ -9121,11 +9166,19 @@
       },
       {
         "date": "2026-11-27",
-        "source": "ssga-official-latest",
-        "capturedAt": "2026-12-01T10:56:14.552Z",
         "pe_ttm": 24.06,
         "pe_forward": 17.7,
-        "pb": 2.83
+        "pb": 2.83,
+        "source": "ssga-official-latest",
+        "capturedAt": "2026-12-01T10:56:14.552Z"
+      },
+      {
+        "date": "2026-11-30",
+        "source": "ssga-official-latest",
+        "capturedAt": "2026-12-01T17:30:41.910Z",
+        "pe_ttm": 23.91,
+        "pe_forward": 17.6,
+        "pb": 2.81
       }
     ],
     "XLC": [
@@ -10251,11 +10304,19 @@
       },
       {
         "date": "2026-11-27",
-        "source": "ssga-official-latest",
-        "capturedAt": "2026-12-01T10:56:14.552Z",
         "pe_ttm": 15.06,
         "pe_forward": 13.78,
-        "pb": 3.18
+        "pb": 3.18,
+        "source": "ssga-official-latest",
+        "capturedAt": "2026-12-01T10:56:14.552Z"
+      },
+      {
+        "date": "2026-11-30",
+        "source": "ssga-official-latest",
+        "capturedAt": "2026-12-01T17:30:41.910Z",
+        "pe_ttm": 15.33,
+        "pe_forward": 14.02,
+        "pb": 3.17
       }
     ],
     "XLE": [
@@ -11405,11 +11466,19 @@
       },
       {
         "date": "2026-11-27",
-        "source": "ssga-official-latest",
-        "capturedAt": "2026-12-01T10:56:14.552Z",
         "pe_ttm": 13.55,
         "pe_forward": 10.65,
-        "pb": 2.38
+        "pb": 2.38,
+        "source": "ssga-official-latest",
+        "capturedAt": "2026-12-01T10:56:14.552Z"
+      },
+      {
+        "date": "2026-11-30",
+        "source": "ssga-official-latest",
+        "capturedAt": "2026-12-01T17:30:41.910Z",
+        "pe_ttm": 13.67,
+        "pe_forward": 10.75,
+        "pb": 2.41
       }
     ],
     "XLF": [
@@ -12543,11 +12612,19 @@
       },
       {
         "date": "2026-11-27",
-        "source": "ssga-official-latest",
-        "capturedAt": "2026-12-01T10:56:14.552Z",
         "pe_ttm": 16.13,
         "pe_forward": 15.75,
-        "pb": 2.44
+        "pb": 2.44,
+        "source": "ssga-official-latest",
+        "capturedAt": "2026-12-01T10:56:14.552Z"
+      },
+      {
+        "date": "2026-11-30",
+        "source": "ssga-official-latest",
+        "capturedAt": "2026-12-01T17:30:41.910Z",
+        "pe_ttm": 16.05,
+        "pe_forward": 15.67,
+        "pb": 2.43
       }
     ],
     "XLI": [
@@ -13689,11 +13766,19 @@
       },
       {
         "date": "2026-11-27",
-        "source": "ssga-official-latest",
-        "capturedAt": "2026-12-01T10:56:14.552Z",
         "pe_ttm": 25.98,
         "pe_forward": 23.65,
-        "pb": 6.26
+        "pb": 6.26,
+        "source": "ssga-official-latest",
+        "capturedAt": "2026-12-01T10:56:14.552Z"
+      },
+      {
+        "date": "2026-11-30",
+        "source": "ssga-official-latest",
+        "capturedAt": "2026-12-01T17:30:41.910Z",
+        "pe_ttm": 26.21,
+        "pe_forward": 23.86,
+        "pb": 6.32
       }
     ],
     "XLK": [
@@ -14835,11 +14920,19 @@
       },
       {
         "date": "2026-11-27",
-        "source": "ssga-official-latest",
-        "capturedAt": "2026-12-01T10:56:14.552Z",
         "pe_ttm": 25.14,
         "pe_forward": 19.16,
-        "pb": 9.51
+        "pb": 9.51,
+        "source": "ssga-official-latest",
+        "capturedAt": "2026-12-01T10:56:14.552Z"
+      },
+      {
+        "date": "2026-11-30",
+        "source": "ssga-official-latest",
+        "capturedAt": "2026-12-01T17:30:41.910Z",
+        "pe_ttm": 25.44,
+        "pe_forward": 19.41,
+        "pb": 9.63
       }
     ],
     "XLP": [
@@ -15973,11 +16066,19 @@
       },
       {
         "date": "2026-11-27",
-        "source": "ssga-official-latest",
-        "capturedAt": "2026-12-01T10:56:14.552Z",
         "pe_ttm": 26.53,
         "pe_forward": 21.78,
-        "pb": 5.04
+        "pb": 5.04,
+        "source": "ssga-official-latest",
+        "capturedAt": "2026-12-01T10:56:14.552Z"
+      },
+      {
+        "date": "2026-11-30",
+        "source": "ssga-official-latest",
+        "capturedAt": "2026-12-01T17:30:41.910Z",
+        "pe_ttm": 26.13,
+        "pe_forward": 21.44,
+        "pb": 4.97
       }
     ],
     "XLRE": [
@@ -17103,11 +17204,19 @@
       },
       {
         "date": "2026-11-27",
-        "source": "ssga-official-latest",
-        "capturedAt": "2026-12-01T10:56:14.552Z",
         "pe_ttm": 31.79,
         "pe_forward": 34.04,
-        "pb": 2.63
+        "pb": 2.63,
+        "source": "ssga-official-latest",
+        "capturedAt": "2026-12-01T10:56:14.552Z"
+      },
+      {
+        "date": "2026-11-30",
+        "source": "ssga-official-latest",
+        "capturedAt": "2026-12-01T17:30:41.910Z",
+        "pe_ttm": 31.48,
+        "pe_forward": 33.71,
+        "pb": 2.6
       }
     ],
     "XLU": [
@@ -18241,11 +18350,19 @@
       },
       {
         "date": "2026-11-27",
-        "source": "ssga-official-latest",
-        "capturedAt": "2026-12-01T10:56:14.552Z",
         "pe_ttm": 18.09,
         "pe_forward": 18.03,
-        "pb": 2.15
+        "pb": 2.15,
+        "source": "ssga-official-latest",
+        "capturedAt": "2026-12-01T10:56:14.552Z"
+      },
+      {
+        "date": "2026-11-30",
+        "source": "ssga-official-latest",
+        "capturedAt": "2026-12-01T17:30:41.910Z",
+        "pe_ttm": 18.03,
+        "pe_forward": 17.97,
+        "pb": 2.14
       }
     ],
     "XLV": [
@@ -19387,11 +19504,19 @@
       },
       {
         "date": "2026-11-27",
-        "source": "ssga-official-latest",
-        "capturedAt": "2026-12-01T10:56:14.552Z",
         "pe_ttm": 32.04,
         "pe_forward": 21.67,
-        "pb": 5.05
+        "pb": 5.05,
+        "source": "ssga-official-latest",
+        "capturedAt": "2026-12-01T10:56:14.552Z"
+      },
+      {
+        "date": "2026-11-30",
+        "source": "ssga-official-latest",
+        "capturedAt": "2026-12-01T17:30:41.910Z",
+        "pe_ttm": 31.91,
+        "pe_forward": 21.59,
+        "pb": 5.04
       }
     ],
     "XLY": [
@@ -20525,11 +20650,19 @@
       },
       {
         "date": "2026-11-27",
-        "source": "ssga-official-latest",
-        "capturedAt": "2026-12-01T10:56:14.552Z",
         "pe_ttm": 26.73,
         "pe_forward": 23.79,
-        "pb": 5.7
+        "pb": 5.7,
+        "source": "ssga-official-latest",
+        "capturedAt": "2026-12-01T10:56:14.552Z"
+      },
+      {
+        "date": "2026-11-30",
+        "source": "ssga-official-latest",
+        "capturedAt": "2026-12-01T17:30:41.910Z",
+        "pe_ttm": 26.82,
+        "pe_forward": 23.87,
+        "pb": 5.74
       }
     ]
   }
