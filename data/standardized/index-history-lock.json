@@ -8,13 +8,13 @@
     "pb",
     "us10y_yield"
   ],
-  "generatedAt": "2026-12-02T06:59:30.369Z",
+  "generatedAt": "2026-12-02T17:28:59.589Z",
   "indices": {
     "dow30": {
       "pointCount": 7262,
       "firstDate": "1998-01-20",
       "lastDate": "2026-12-01",
-      "sha256": "552edd5927ab90974838d85462dc3dc1bdc1f8fcf552cf99b8fcbc74ac0192b4"
+      "sha256": "649a34c89bc4f2cab9ae0f890963f7142ea7e4c0003c2a649b4d0285c6499bda"
     },
     "dram": {
       "pointCount": 168,
@@ -26,7 +26,7 @@
       "pointCount": 6382,
       "firstDate": "2001-07-17",
       "lastDate": "2026-12-01",
-      "sha256": "4337306862240c28267a642291bc4af613142e77a06d3e66bab407779f24067c"
+      "sha256": "6249dc70eb6d6c3a5cf166fe7c8f2dc8ba438a23060d8ad2fda6f53121cf4d33"
     },
     "nasdaq100": {
       "pointCount": 6975,
@@ -38,73 +38,73 @@
       "pointCount": 6516,
       "firstDate": "2001-01-03",
       "lastDate": "2026-12-01",
-      "sha256": "3ad5b75afe3b80ddb63ae2821e840b7c6d3982f2659907b58f9e3077d8881b6d"
+      "sha256": "bf7e67e0cdc53e4677bf053229faeee30de21ee8e2a8643f9bd349eaa0486af3"
     },
     "sector_communication": {
       "pointCount": 2125,
       "firstDate": "2018-06-19",
       "lastDate": "2026-12-01",
-      "sha256": "9b2a1b7b95c31109c80964b68704b4e619d752941d444d35296ef5ab6ce3b935"
+      "sha256": "8abb2e73ea2ed587c92ace10970e8b548dd33d20916292e694bdd4d97642df76"
     },
     "sector_consumer_discretionary": {
       "pointCount": 5475,
       "firstDate": "2005-02-25",
       "lastDate": "2026-12-01",
-      "sha256": "1bb1bebb105a4c7e98cfb0118573ae352bdd58d3ed71f698a6ea586f1844ffdf"
+      "sha256": "9bb6f859edbf5fbed20f4b82dcb7e5043df5e07aaebcd5c1413b81ec2401a7de"
     },
     "sector_consumer_staples": {
       "pointCount": 5475,
       "firstDate": "2005-02-25",
       "lastDate": "2026-12-01",
-      "sha256": "713a9239206a1ff6ea7f8a21e28c51efbb0863b7e3ab2984ff672379d68e0e48"
+      "sha256": "f0754e2d7911b2fd5191372315f4c0eaf8c7d8f8a6c3efa2bfa997dd03569ea9"
     },
     "sector_energy": {
       "pointCount": 7021,
       "firstDate": "1999-01-04",
       "lastDate": "2026-12-01",
-      "sha256": "a2de99363629d4728ce5b9a79f8228c696a93f1c9a32940e514799f5f414ae88"
+      "sha256": "69815b7e8bf52087e95db85134dff859c4fd0b22fad1c280bc57fee51aacd813"
     },
     "sector_financials": {
       "pointCount": 5475,
       "firstDate": "2005-02-25",
       "lastDate": "2026-12-01",
-      "sha256": "5065766e5594dfb61d9dbfe37e30048e392588b01f50a0d56f9fc2a35bd0c9e5"
+      "sha256": "3cb984a1feeac579a475ac656810cb932c752b490e9baa660a25f407307baa8a"
     },
     "sector_healthcare": {
       "pointCount": 5475,
       "firstDate": "2005-02-25",
       "lastDate": "2026-12-01",
-      "sha256": "4666190e996ab16e5d1fa50da891be91e515ad36a3d289fe82ae8be751de8845"
+      "sha256": "2c41100dd95167f42b29c7128d572adabca09be8632219d2500b30b6482c8d5f"
     },
     "sector_industrials": {
       "pointCount": 5475,
       "firstDate": "2005-02-25",
       "lastDate": "2026-12-01",
-      "sha256": "14db06b29d6128c0eb0348aa635a45268e497fc2a8387c2dd3c14f32d0367201"
+      "sha256": "8d86183e9995cab35d7aa0d5a5faf6a6be6c8595c374fd676cc9ba3116a61f2d"
     },
     "sector_materials": {
       "pointCount": 7021,
       "firstDate": "1999-01-04",
       "lastDate": "2026-12-01",
-      "sha256": "0ae11fac7f18a5dea336fbcf9849adbd0dc2ce80d226c2ef99280cd4818cb783"
+      "sha256": "c4d532680932ad184c4a83122505a820ea0336ff48eddac78c9096a31e559f39"
     },
     "sector_real_estate": {
       "pointCount": 2799,
       "firstDate": "2015-10-08",
       "lastDate": "2026-12-01",
-      "sha256": "e01cd6ea7e982bdef324808339c1e3b413a08a9a4e859f74423be68e57b1178e"
+      "sha256": "6bf4b78b9c58fac00192d1061c166b895eb56b86d86c4091d7f5887c22c16db4"
     },
     "sector_technology": {
       "pointCount": 7021,
       "firstDate": "1999-01-04",
       "lastDate": "2026-12-01",
-      "sha256": "1fb924c8c696ef5889bef5ba3e2b8ead2e2d4b80778a5ce56f50201aacd5f5b9"
+      "sha256": "72bf89aa6c8c99a61f51bd16713c02267fa23274dd1410119a59235f79cd7282"
     },
     "sector_utilities": {
       "pointCount": 5475,
       "firstDate": "2005-02-25",
       "lastDate": "2026-12-01",
-      "sha256": "998fe67fd3d53843c8171096013fce745bc4960489fc11fe45e8d410075f0115"
+      "sha256": "626017f25fbd35b6de751549099d0411295ade00bef47a81a4c4ba52e516ee80"
     },
     "smh": {
       "pointCount": 3758,
@@ -116,13 +116,13 @@
       "pointCount": 6384,
       "firstDate": "2001-07-13",
       "lastDate": "2026-12-01",
-      "sha256": "9aa4de627f5e9b8271daf2af12d54d7f6bc50d15a39339d531b3d4b226781c67"
+      "sha256": "c208f21881bf562e5e02813eba41ee33e17a4bd6dc34c52396b4834e5454b4cf"
     },
     "sp400": {
       "pointCount": 5475,
       "firstDate": "2005-02-25",
       "lastDate": "2026-12-01",
-      "sha256": "e4ee7c9ba09a2608a6290c6b80fddb04f55b08491d3cae004b8c58b666e65de6"
+      "sha256": "d6b3ff0206f59ec17fb6c8b5b0e8631b82a0125049c1317b1fd7c31c208c1c82"
     },
     "sp500": {
       "pointCount": 6770,
@@ -134,7 +134,7 @@
       "pointCount": 5475,
       "firstDate": "2005-02-25",
       "lastDate": "2026-12-01",
-      "sha256": "faac90e8a984b0525225b88f4c9bc897afdda96a4f0e91d6233ca5d730b7b450"
+      "sha256": "a3ff1ed05baf99327b4a33ab3387423ad99aa63ddf412a10880c1f03117d8614"
     }
   }
 }
