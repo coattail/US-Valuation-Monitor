@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T05:11:19.322Z",
+  "generatedAt": "2026-12-03T11:39:09.861Z",
   "source": "free-live-proxy-v6+stockmarketperatio-pe-1+wsj-pe-4+curated-public-fpe-8+vendor-index-fpe-2+ndx-bloomberg-fpe-1+ndx-official-ttm-monthly-1+rut-index-close-1+history-fpe-3+sp500-pb-prefix-1+sp500-wsj-carry-1+sp500-yardeni-refinitiv-fpe-prefix-1+fallback10y+wsj-reconciled",
   "indices": [
     {
@@ -190140,7 +190140,7 @@
           "date": "2026-12-01",
           "pe_ttm": 19.66,
           "pe_forward": 18.7089,
-          "pb": 5.21,
+          "pb": 5.24,
           "us10y_yield": 0.035,
           "pe_ttm_observation": {
             "source": "wsj-latest",
@@ -190164,7 +190164,7 @@
           "date": "2026-12-02",
           "pe_ttm": 19.78,
           "pe_forward": 18.8272,
-          "pb": 5.2453,
+          "pb": 5.2755,
           "us10y_yield": 0.035,
           "recovery": {
             "method": "observed-close-ratio-with-previous-published-fundamentals",
@@ -334004,14 +334004,14 @@
           "date": "2026-12-01",
           "pe_ttm": 15.54,
           "pe_forward": 14.21,
-          "pb": 3.29,
+          "pb": 3.28,
           "us10y_yield": 0.035
         },
         {
           "date": "2026-12-02",
           "pe_ttm": 15.4952,
           "pe_forward": 14.169,
-          "pb": 3.2805,
+          "pb": 3.2705,
           "us10y_yield": 0.035,
           "recovery": {
             "method": "observed-close-ratio-with-previous-published-fundamentals",
@@ -372854,14 +372854,14 @@
           "date": "2026-12-01",
           "pe_ttm": 27.04,
           "pe_forward": 24.07,
-          "pb": 5.82,
+          "pb": 5.8,
           "us10y_yield": 0.035
         },
         {
           "date": "2026-12-02",
           "pe_ttm": 27.0289,
           "pe_forward": 24.0601,
-          "pb": 5.8176,
+          "pb": 5.7976,
           "us10y_yield": 0.035,
           "recovery": {
             "method": "observed-close-ratio-with-previous-published-fundamentals",
@@ -411704,14 +411704,14 @@
           "date": "2026-12-01",
           "pe_ttm": 25.92,
           "pe_forward": 21.26,
-          "pb": 4.92,
+          "pb": 4.97,
           "us10y_yield": 0.035
         },
         {
           "date": "2026-12-02",
           "pe_ttm": 26.2493,
           "pe_forward": 21.5301,
-          "pb": 4.9825,
+          "pb": 5.0331,
           "us10y_yield": 0.035,
           "recovery": {
             "method": "observed-close-ratio-with-previous-published-fundamentals",
@@ -461746,14 +461746,14 @@
           "date": "2026-12-01",
           "pe_ttm": 13.87,
           "pe_forward": 10.91,
-          "pb": 2.44,
+          "pb": 2.46,
           "us10y_yield": 0.035
         },
         {
           "date": "2026-12-02",
           "pe_ttm": 13.9909,
           "pe_forward": 11.0051,
-          "pb": 2.4613,
+          "pb": 2.4814,
           "us10y_yield": 0.035,
           "recovery": {
             "method": "observed-close-ratio-with-previous-published-fundamentals",
@@ -501285,14 +501285,14 @@
           "date": "2026-12-01",
           "pe_ttm": 16.03,
           "pe_forward": 15.65,
-          "pb": 2.42,
+          "pb": 2.44,
           "us10y_yield": 0.035
         },
         {
           "date": "2026-12-02",
           "pe_ttm": 16.1343,
           "pe_forward": 15.7519,
-          "pb": 2.4358,
+          "pb": 2.4559,
           "us10y_yield": 0.035,
           "recovery": {
             "method": "observed-close-ratio-with-previous-published-fundamentals",
@@ -540124,14 +540124,14 @@
           "date": "2026-12-01",
           "pe_ttm": 31.44,
           "pe_forward": 21.28,
-          "pb": 4.97,
+          "pb": 5.06,
           "us10y_yield": 0.035
         },
         {
           "date": "2026-12-02",
           "pe_ttm": 31.9704,
           "pe_forward": 21.639,
-          "pb": 5.0538,
+          "pb": 5.1454,
           "us10y_yield": 0.035,
           "recovery": {
             "method": "observed-close-ratio-with-previous-published-fundamentals",
@@ -578963,14 +578963,14 @@
           "date": "2026-12-01",
           "pe_ttm": 26.69,
           "pe_forward": 24.28,
-          "pb": 6.43,
+          "pb": 6.47,
           "us10y_yield": 0.035
         },
         {
           "date": "2026-12-02",
           "pe_ttm": 26.825,
           "pe_forward": 24.4028,
-          "pb": 6.4625,
+          "pb": 6.5027,
           "us10y_yield": 0.035,
           "recovery": {
             "method": "observed-close-ratio-with-previous-published-fundamentals",
@@ -628701,14 +628701,14 @@
           "date": "2026-12-01",
           "pe_ttm": 23.85,
           "pe_forward": 17.54,
-          "pb": 2.8,
+          "pb": 2.79,
           "us10y_yield": 0.035
         },
         {
           "date": "2026-12-02",
           "pe_ttm": 23.7854,
           "pe_forward": 17.4925,
-          "pb": 2.7924,
+          "pb": 2.7824,
           "us10y_yield": 0.035,
           "recovery": {
             "method": "observed-close-ratio-with-previous-published-fundamentals",
@@ -650095,14 +650095,14 @@
           "date": "2026-12-01",
           "pe_ttm": 31.38,
           "pe_forward": 33.63,
-          "pb": 2.59,
+          "pb": 2.6,
           "us10y_yield": 0.035
         },
         {
           "date": "2026-12-02",
           "pe_ttm": 31.5457,
           "pe_forward": 33.8076,
-          "pb": 2.6037,
+          "pb": 2.6137,
           "us10y_yield": 0.035,
           "recovery": {
             "method": "observed-close-ratio-with-previous-published-fundamentals",
@@ -700163,14 +700163,14 @@
           "date": "2026-12-01",
           "pe_ttm": 26.02,
           "pe_forward": 19.83,
-          "pb": 9.83,
+          "pb": 9.73,
           "us10y_yield": 0.035
         },
         {
           "date": "2026-12-02",
           "pe_ttm": 25.7889,
           "pe_forward": 19.6539,
-          "pb": 9.7427,
+          "pb": 9.6436,
           "us10y_yield": 0.035,
           "recovery": {
             "method": "observed-close-ratio-with-previous-published-fundamentals",
@@ -739024,14 +739024,14 @@
           "date": "2026-12-01",
           "pe_ttm": 18.16,
           "pe_forward": 18.09,
-          "pb": 2.16,
+          "pb": 2.19,
           "us10y_yield": 0.035
         },
         {
           "date": "2026-12-02",
           "pe_ttm": 18.4124,
           "pe_forward": 18.3414,
-          "pb": 2.19,
+          "pb": 2.2204,
           "us10y_yield": 0.035,
           "recovery": {
             "method": "observed-close-ratio-with-previous-published-fundamentals",
