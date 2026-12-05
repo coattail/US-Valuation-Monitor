@@ -449,7 +449,8 @@
     "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1795996800&period2=1796083200&interval=1d",
     "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1773964800&period2=1796169600&interval=1d",
     "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1796169600&period2=1796256000&interval=1d",
-    "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1796256000&period2=1796342400&interval=1d"
+    "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1796256000&period2=1796342400&interval=1d",
+    "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1796342400&period2=1796428800&interval=1d"
   ],
   "closes": [
     {
@@ -27539,6 +27540,10 @@
     {
       "date": "2026-12-03",
       "close": 7405.97998046875
+    },
+    {
+      "date": "2026-12-04",
+      "close": 7297.06982421875
     }
   ]
 }
