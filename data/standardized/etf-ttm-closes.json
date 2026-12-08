@@ -506,6 +506,11 @@
         "date": "2026-12-07",
         "close": 98.76000213623047,
         "source": "https://query1.finance.yahoo.com/v8/finance/chart/IGV?period1=1796342400&period2=1796688000&interval=1d&events=splits"
+      },
+      {
+        "date": "2026-12-08",
+        "close": 102.6500015258789,
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/IGV?period1=1796601600&period2=1796774400&interval=1d&events=splits"
       }
     ],
     "IJH": [
@@ -1013,6 +1018,11 @@
         "date": "2026-12-07",
         "close": 72.5999984741211,
         "source": "https://query1.finance.yahoo.com/v8/finance/chart/IJH?period1=1796342400&period2=1796688000&interval=1d&events=splits"
+      },
+      {
+        "date": "2026-12-08",
+        "close": 72.5999984741211,
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/IJH?period1=1796601600&period2=1796774400&interval=1d&events=splits"
       }
     ],
     "SMH": [
@@ -1520,6 +1530,11 @@
         "date": "2026-12-07",
         "close": 423.32000732421875,
         "source": "https://query1.finance.yahoo.com/v8/finance/chart/SMH?period1=1796342400&period2=1796688000&interval=1d&events=splits"
+      },
+      {
+        "date": "2026-12-08",
+        "close": 422.9100036621094,
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/SMH?period1=1796601600&period2=1796774400&interval=1d&events=splits"
       }
     ],
     "DRAM": [
@@ -2027,6 +2042,11 @@
         "date": "2026-12-07",
         "close": 39.560001373291016,
         "source": "https://query1.finance.yahoo.com/v8/finance/chart/DRAM?period1=1796342400&period2=1796688000&interval=1d&events=splits"
+      },
+      {
+        "date": "2026-12-08",
+        "close": 39.81999969482422,
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/DRAM?period1=1796601600&period2=1796774400&interval=1d&events=splits"
       }
     ],
     "SOXX": [
@@ -3016,6 +3036,34 @@
             }
           ]
         }
+      },
+      {
+        "date": "2026-12-08",
+        "close": 392.84999084472656,
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/SOXX?period1=1796601600&period2=1796774400&interval=1d&events=splits",
+        "splitEvents": [
+          {
+            "symbol": "SOXX",
+            "date": "2026-11-05",
+            "ratio": 3,
+            "source": "https://www.sec.gov/Archives/edgar/data/1100663/000119312526430480/d156277d497.htm"
+          }
+        ],
+        "basisAdjustment": {
+          "originalClose": 130.9499969482422,
+          "multiplier": 3,
+          "referenceDate": "2026-12-07",
+          "splitDate": "2026-11-05",
+          "source": "https://www.sec.gov/Archives/edgar/data/1100663/000119312526430480/d156277d497.htm",
+          "splitEvents": [
+            {
+              "symbol": "SOXX",
+              "date": "2026-11-05",
+              "ratio": 3,
+              "source": "https://www.sec.gov/Archives/edgar/data/1100663/000119312526430480/d156277d497.htm"
+            }
+          ]
+        }
       }
     ],
     "VTI": [
@@ -3523,6 +3571,11 @@
         "date": "2026-12-07",
         "close": 356.1000061035156,
         "source": "https://query1.finance.yahoo.com/v8/finance/chart/VTI?period1=1796342400&period2=1796688000&interval=1d&events=splits"
+      },
+      {
+        "date": "2026-12-08",
+        "close": 357.760009765625,
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/VTI?period1=1796601600&period2=1796774400&interval=1d&events=splits"
       }
     ],
     "XLE": [
@@ -4340,6 +4393,11 @@
         "date": "2026-12-07",
         "close": 62.4900016784668,
         "source": "https://query1.finance.yahoo.com/v8/finance/chart/XLE?period1=1796342400&period2=1796688000&interval=1d&events=splits"
+      },
+      {
+        "date": "2026-12-08",
+        "close": 62.66999816894531,
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/XLE?period1=1796601600&period2=1796774400&interval=1d&events=splits"
       }
     ],
     "XLRE": [
@@ -5157,6 +5215,11 @@
         "date": "2026-12-07",
         "close": 44.189998626708984,
         "source": "https://query1.finance.yahoo.com/v8/finance/chart/XLRE?period1=1796342400&period2=1796688000&interval=1d&events=splits"
+      },
+      {
+        "date": "2026-12-08",
+        "close": 44.06999969482422,
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/XLRE?period1=1796601600&period2=1796774400&interval=1d&events=splits"
       }
     ],
     "XLF": [
@@ -5974,6 +6037,11 @@
         "date": "2026-12-07",
         "close": 56.25,
         "source": "https://query1.finance.yahoo.com/v8/finance/chart/XLF?period1=1796342400&period2=1796688000&interval=1d&events=splits"
+      },
+      {
+        "date": "2026-12-08",
+        "close": 56.36000061035156,
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/XLF?period1=1796601600&period2=1796774400&interval=1d&events=splits"
       }
     ],
     "XLY": [
@@ -6791,6 +6859,11 @@
         "date": "2026-12-07",
         "close": 117.33000183105469,
         "source": "https://query1.finance.yahoo.com/v8/finance/chart/XLY?period1=1796342400&period2=1796688000&interval=1d&events=splits"
+      },
+      {
+        "date": "2026-12-08",
+        "close": 117.19000244140625,
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/XLY?period1=1796601600&period2=1796774400&interval=1d&events=splits"
       }
     ],
     "XLB": [
@@ -7608,6 +7681,11 @@
         "date": "2026-12-07",
         "close": 51.720001220703125,
         "source": "https://query1.finance.yahoo.com/v8/finance/chart/XLB?period1=1796342400&period2=1796688000&interval=1d&events=splits"
+      },
+      {
+        "date": "2026-12-08",
+        "close": 51.130001068115234,
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/XLB?period1=1796601600&period2=1796774400&interval=1d&events=splits"
       }
     ],
     "XLK": [
@@ -8425,6 +8503,11 @@
         "date": "2026-12-07",
         "close": 157.22999572753906,
         "source": "https://query1.finance.yahoo.com/v8/finance/chart/XLK?period1=1796342400&period2=1796688000&interval=1d&events=splits"
+      },
+      {
+        "date": "2026-12-08",
+        "close": 159.5500030517578,
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/XLK?period1=1796601600&period2=1796774400&interval=1d&events=splits"
       }
     ],
     "XLU": [
@@ -9242,6 +9325,11 @@
         "date": "2026-12-07",
         "close": 44.15999984741211,
         "source": "https://query1.finance.yahoo.com/v8/finance/chart/XLU?period1=1796342400&period2=1796688000&interval=1d&events=splits"
+      },
+      {
+        "date": "2026-12-08",
+        "close": 43.720001220703125,
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/XLU?period1=1796601600&period2=1796774400&interval=1d&events=splits"
       }
     ],
     "XLI": [
@@ -10059,6 +10147,11 @@
         "date": "2026-12-07",
         "close": 166.91000366210938,
         "source": "https://query1.finance.yahoo.com/v8/finance/chart/XLI?period1=1796342400&period2=1796688000&interval=1d&events=splits"
+      },
+      {
+        "date": "2026-12-08",
+        "close": 166.77000427246094,
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/XLI?period1=1796601600&period2=1796774400&interval=1d&events=splits"
       }
     ],
     "XLC": [
@@ -10876,6 +10969,11 @@
         "date": "2026-12-07",
         "close": 109.91000366210938,
         "source": "https://query1.finance.yahoo.com/v8/finance/chart/XLC?period1=1796342400&period2=1796688000&interval=1d&events=splits"
+      },
+      {
+        "date": "2026-12-08",
+        "close": 111.7699966430664,
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/XLC?period1=1796601600&period2=1796774400&interval=1d&events=splits"
       }
     ],
     "XLV": [
@@ -11693,6 +11791,11 @@
         "date": "2026-12-07",
         "close": 185.33999633789062,
         "source": "https://query1.finance.yahoo.com/v8/finance/chart/XLV?period1=1796342400&period2=1796688000&interval=1d&events=splits"
+      },
+      {
+        "date": "2026-12-08",
+        "close": 185.10000610351562,
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/XLV?period1=1796601600&period2=1796774400&interval=1d&events=splits"
       }
     ],
     "XLP": [
@@ -12510,6 +12613,11 @@
         "date": "2026-12-07",
         "close": 92.44999694824219,
         "source": "https://query1.finance.yahoo.com/v8/finance/chart/XLP?period1=1796342400&period2=1796688000&interval=1d&events=splits"
+      },
+      {
+        "date": "2026-12-08",
+        "close": 91.9800033569336,
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/XLP?period1=1796601600&period2=1796774400&interval=1d&events=splits"
       }
     ],
     "DIA": [
@@ -12667,6 +12775,11 @@
         "date": "2026-12-07",
         "close": 504.4200134277344,
         "source": "https://query1.finance.yahoo.com/v8/finance/chart/DIA?period1=1796342400&period2=1796688000&interval=1d&events=splits"
+      },
+      {
+        "date": "2026-12-08",
+        "close": 507.5199890136719,
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/DIA?period1=1796601600&period2=1796774400&interval=1d&events=splits"
       }
     ],
     "IWM": [
@@ -13174,6 +13287,11 @@
         "date": "2026-12-07",
         "close": 271.44000244140625,
         "source": "https://query1.finance.yahoo.com/v8/finance/chart/IWM?period1=1796342400&period2=1796688000&interval=1d&events=splits"
+      },
+      {
+        "date": "2026-12-08",
+        "close": 270.4700012207031,
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/IWM?period1=1796601600&period2=1796774400&interval=1d&events=splits"
       }
     ]
   }
