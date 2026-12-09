@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T21:27:54.589Z",
+  "generatedAt": "2026-12-09T04:44:22.956Z",
   "source": "free-live-proxy-v6+stockmarketperatio-pe-1+wsj-pe-4+curated-public-fpe-8+vendor-index-fpe-2+ndx-bloomberg-fpe-1+ndx-official-ttm-monthly-1+rut-index-close-1+history-fpe-3+sp500-pb-prefix-1+sp500-wsj-carry-1+sp500-yardeni-refinitiv-fpe-prefix-1+fallback10y+wsj-reconciled",
   "indices": [
     {
@@ -190565,20 +190565,15 @@
         },
         {
           "date": "2026-12-08",
-          "pe_ttm": 19.5727,
+          "pe_ttm": 19.57,
           "pe_forward": 18.9718,
           "pb": 5.1716,
           "us10y_yield": 0.035,
-          "pe_ttm_estimate": {
-            "method": "wsj-index-price-carry",
-            "anchorDate": "2026-12-07",
-            "anchorPe": 19.45,
-            "anchorClose": 50420.609375,
-            "close": 50738.80078125,
-            "anchorPriceSource": "https://query1.finance.yahoo.com/v8/finance/chart/%5EDJI?period1=1796601600&period2=1796688000&interval=1d&events=splits",
-            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/%5EDJI?period1=1796688000&period2=1796774400&interval=1d&events=splits",
-            "priceSymbol": "^DJI",
-            "anchorSource": "wsj-latest"
+          "pe_ttm_observation": {
+            "source": "wsj-latest",
+            "date": "2026-12-08",
+            "value": 19.57,
+            "url": "https://www.wsj.com/market-data/stocks/peyields"
           },
           "pe_forward_estimate": {
             "method": "wsj-index-price-carry",
