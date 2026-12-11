@@ -746,14 +746,16 @@ async function fetchCompaniesMarketCapText(url: string, retries: number, timeout
   });
 }
 
-function parseTopCompanies(html: string): CompanySeed[] {
+export function parseTopCompanies(html: string): CompanySeed[] {
   const rowRegex =
-    /<tr><td class="fav">[\s\S]*?<td class="rank-td td-right"[^>]*data-sort="(\d+)"[^>]*>[\s\S]*?<\/td><td class="name-td">[\s\S]*?<a href="\/([^"/]+)\/marketcap\/"[\s\S]*?<div class="company-name">([\s\S]*?)<\/div><div class="company-code">[\s\S]*?<\/span>\s*([^<\s]+)\s*<\/div>[\s\S]*?<\/td><td class="td-right" data-sort="(\d+)"/g;
+    /<td class="rank-td td-right"[^>]*data-sort="(\d+)"[^>]*>[\s\S]*?<\/td><td class="name-td">[\s\S]*?<a href="\/([^"/]+)\/(?:overview|marketcap)\/"[\s\S]*?<div class="company-name">([\s\S]*?)<\/div><div class="company-code">[\s\S]*?<\/span>\s*([^<\s]+)\s*<\/div>[\s\S]*?<\/td><td class="td-right" data-sort="(\d+)"/;
 
   const companies: CompanySeed[] = [];
   const seen = new Set<string>();
 
-  for (const match of html.matchAll(rowRegex)) {
+  for (const row of html.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)) {
+    const match = row[1].match(rowRegex);
+    if (!match) continue;
     const rank = Number(match[1]);
     const slug = decodeHtml(match[2]).replace(/\s+/g, "").trim().toLowerCase();
     const displayName = decodeHtml(stripTags(match[3])).replace(/\s+/g, " ").trim();

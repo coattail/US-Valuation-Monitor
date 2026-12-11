@@ -45,16 +45,23 @@ export function alignClosePriceBasis(symbol: string, cached: CloseObservation[],
   const reference = overlaps.at(-1)!;
   const factor = known.get(reference.date)!.close / reference.close;
   const near = (a: number, b: number) => Math.abs(a / b - 1) < 1e-5;
-  const isNasdaqClosedQuote = (row: CloseObservation) => row.source ===
-    `https://api.nasdaq.com/api/quote/${encodeURIComponent(symbol.replace(/-/g, '.'))}/info?assetclass=etf`;
+  const nasdaq = `https://api.nasdaq.com/api/quote/${encodeURIComponent(symbol.replace(/-/g, '.'))}/`;
+  const isNasdaqClose = (row: CloseObservation) => row.source === `${nasdaq}info?assetclass=etf`
+    || row.source.startsWith(`${nasdaq}historical?assetclass=etf&`);
   const isYahooClose = (row: CloseObservation) => /^https:\/\/query[12]\.finance\.yahoo\.com\/v8\/finance\/chart\//.test(row.source);
-  // Nasdaq's dated primary quote and Yahoo's history can differ at the same
-  // close. Accept at most five basis points for that specific source transition.
+  // Nasdaq and Yahoo can report slightly different closes for the same ETF session.
+  // Yahoo also revises previously posted closes. Keep cached observations and
+  // accept same-source rounding/corrections only within two cents and one basis point.
   if (overlaps.every(row => {
     const prior = known.get(row.date)!;
-    const crossSource = !prior.basisAdjustment && !row.basisAdjustment &&
-      ((isNasdaqClosedQuote(prior) && isYahooClose(row)) || (isYahooClose(prior) && isNasdaqClosedQuote(row)));
-    return crossSource ? Math.abs(prior.close / row.close - 1) <= 0.0005 : near(prior.close, row.close);
+    if (near(prior.close, row.close)) return true;
+    if (prior.basisAdjustment || row.basisAdjustment) return false;
+    const difference = Math.abs(prior.close / row.close - 1);
+    if (isYahooClose(prior) && isYahooClose(row)) {
+      return difference <= 0.0001 && Math.abs(prior.close - row.close) <= 0.02001;
+    }
+    const crossSource = (isNasdaqClose(prior) && isYahooClose(row)) || (isYahooClose(prior) && isNasdaqClose(row));
+    return crossSource && difference <= 0.0005;
   })) return incoming;
   if (!overlaps.every(row => near(known.get(row.date)!.close / row.close, factor))) {
     throw new Error(`Inconsistent ${symbol} overlapping price bases`);
