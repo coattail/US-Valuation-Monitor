@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 
 import {
+  parseTopCompanies,
   applyRecordedYahooForwardPeAnchorsToPointsForTest,
   fillMissingCompanySeriesFromPreviousForTest,
   mergeCurrentYahooSnapshotsIntoHistoryForTest,
@@ -21,6 +22,18 @@ import {
   stripGrowthOnlyFieldsFromSnapshotPointsForTest,
   refreshCompanyYahooDailyTail,
 } from "../src/build-company-snapshot.ts";
+
+test('market-cap rankings parse current overview links and legacy links within each row', () => {
+  const row = (rank: number, slug: string, link: string, symbol: string, cap: number) => `
+    <tr><td class="fav"></td><td class="rank-td td-right" data-sort="${rank}">${rank}</td>
+    <td class="name-td"><a href="/${slug}/${link}/"><div class="company-name">${slug}</div>
+    <div class="company-code"><span class="rank">${rank}</span>${symbol}</div></a></td>
+    <td class="td-right" data-sort="${cap}"></td></tr>`;
+  const html = row(1, 'unrelated', 'chart', 'SKIP', 500) + row(2, 'apple', 'overview', 'AAPL', 400)
+    + row(3, 'nvidia', 'marketcap', 'NVDA', 300);
+  assert.deepEqual(parseTopCompanies(html).map(({ rank, slug, symbol, marketCap }) => [rank, slug, symbol, marketCap]),
+    [[2, 'apple', 'AAPL', 400], [3, 'nvidia', 'NVDA', 300]]);
+});
 
 test('a sparse OTC history is overlaid with verified Yahoo daily prices before dating valuations', async () => {
   const make = (date: string, close: number) => ({ date, close, ts: Date.parse(`${date}T00:00:00Z`) });

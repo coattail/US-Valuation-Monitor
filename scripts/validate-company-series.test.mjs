@@ -1,8 +1,30 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { mkdtemp, mkdir, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 
 import { buildSnapshotIndexRow } from "../packages/data-pipeline/src/split-company-dataset.ts";
 import { validateCompanySnapshotAgreement, validateCompanySeriesPayloads } from "./validate-company-series.mjs";
+import { validateFreshness } from "./validate-data-freshness.mjs";
+
+test("current company coverage distinguishes missing historical quotes from lost verified rows", async t => {
+  const dataDir = await mkdtemp(join(tmpdir(), "company-freshness-"));
+  t.after(() => rm(dataDir, { recursive: true, force: true }));
+  const seriesDir = join(dataDir, "company-series");
+  await mkdir(seriesDir);
+  const dates = ["2026-12-04", "2026-12-10"];
+  await Promise.all(Array.from({length: 100}, (_, index) => writeFile(join(seriesDir, `${index}.json`),
+    JSON.stringify({ symbol: `STOCK${index}`, points: dates.map(date => ({ date })) }))));
+  const index = join(dataDir, "company-yahoo-daily-metrics.json");
+  await writeFile(index, JSON.stringify({ symbols: {} }));
+  await validateFreshness("company", "2026-12-10", { dataDir });
+  await assert.rejects(validateFreshness("company", "2026-12-11", { dataDir }), /STOCK0: 2026-12-11/);
+  await writeFile(index, JSON.stringify({ symbols: { STOCK0: [{
+    date: "2026-12-08", pe_ttm: 38.5, source: "yahoo-quote-api-latest", metricSessionDates: { pe_ttm: "2026-12-08" },
+  }] } }));
+  await assert.rejects(validateFreshness("company", "2026-12-10", { dataDir }), /STOCK0: 2026-12-08/);
+});
 
 test("company validation accepts a recent published Yahoo TTM anchor", () => {
   const summary = validateCompanySeriesPayloads(

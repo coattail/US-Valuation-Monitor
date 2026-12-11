@@ -232,6 +232,8 @@ const TOP_COMPANY_URLS = [
 
 const HISTORY_START_DATE = "2000-01-01";
 const CONCURRENCY = 2;
+const TARGET_COMPANY_COUNT = 100;
+const RESERVE_COMPANY_COUNT = 10;
 
 const USER_AGENT =
   "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 " +
@@ -746,14 +748,16 @@ async function fetchCompaniesMarketCapText(url: string, retries: number, timeout
   });
 }
 
-function parseTopCompanies(html: string): CompanySeed[] {
+export function parseTopCompanies(html: string): CompanySeed[] {
   const rowRegex =
-    /<tr><td class="fav">[\s\S]*?<td class="rank-td td-right"[^>]*data-sort="(\d+)"[^>]*>[\s\S]*?<\/td><td class="name-td">[\s\S]*?<a href="\/([^"/]+)\/marketcap\/"[\s\S]*?<div class="company-name">([\s\S]*?)<\/div><div class="company-code">[\s\S]*?<\/span>\s*([^<\s]+)\s*<\/div>[\s\S]*?<\/td><td class="td-right" data-sort="(\d+)"/g;
+    /<td class="rank-td td-right"[^>]*data-sort="(\d+)"[^>]*>[\s\S]*?<\/td>\s*<td class="name-td">[\s\S]*?<a href="\/([^"/]+)\/(?:overview|marketcap)\/"[\s\S]*?<div class="company-name">([\s\S]*?)<\/div>\s*<div class="company-code">[\s\S]*?<\/span>\s*([^<\s]+)\s*<\/div>[\s\S]*?<\/td>\s*<td class="td-right" data-sort="(\d+)"/;
 
   const companies: CompanySeed[] = [];
   const seen = new Set<string>();
 
-  for (const match of html.matchAll(rowRegex)) {
+  for (const row of html.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)) {
+    const match = row[1].match(rowRegex);
+    if (!match) continue;
     const rank = Number(match[1]);
     const slug = decodeHtml(match[2]).replace(/\s+/g, "").trim().toLowerCase();
     const displayName = decodeHtml(stripTags(match[3])).replace(/\s+/g, " ").trim();
@@ -803,7 +807,7 @@ async function fetchTopCompanies(): Promise<CompanySeed[]> {
 
   const selected = [...merged.values()]
     .sort((a, b) => a.rank - b.rank)
-    .slice(0, 100);
+    .slice(0, TARGET_COMPANY_COUNT + RESERVE_COMPANY_COUNT);
 
   if (selected.length >= 90) {
     return selected;
@@ -7044,7 +7048,9 @@ async function main(): Promise<void> {
   const symbolFilterSet = symbolFilter.length ? new Set(symbolFilter) : null;
 
   console.log("[company] loading top 100 companies...");
-  const companies = await fetchTopCompanies();
+  const rankedCompanies = await fetchTopCompanies();
+  const companies = rankedCompanies.slice(0, TARGET_COMPANY_COUNT);
+  const reserveCompanies = symbolFilterSet ? [] : rankedCompanies.slice(TARGET_COMPANY_COUNT);
   if (companies.length < 90) {
     throw new Error(`Top company list is too short: ${companies.length}`);
   }
@@ -7062,7 +7068,7 @@ async function main(): Promise<void> {
 
   const yahooQuoteSession = openYahooQuoteSession();
   const yahooValuationQuotes = fetchYahooValuationQuotes(
-    companies.filter(row => !symbolFilterSet || symbolFilterSet.has(row.symbol)).map(row => row.symbol),
+    [...companies, ...reserveCompanies].filter(row => !symbolFilterSet || symbolFilterSet.has(row.symbol)).map(row => row.symbol),
     yahooQuoteSession
   );
   let yahooMarketLatestDate = "";
@@ -7091,8 +7097,8 @@ async function main(): Promise<void> {
   let vendorForwardBackfillPointCount = 0;
   let previousForwardHistoryPointCount = 0;
 
-  const built = await mapLimit(companies, CONCURRENCY, async (company, index) => {
-    console.log(`[company] ${String(index + 1).padStart(3, "0")}/${companies.length} ${company.symbol}`);
+  const buildCompany = async (company: CompanySeed): Promise<BuiltCompanySeries | null> => {
+    console.log(`[company] rank ${company.rank}: ${company.symbol}`);
     const previousSeries = previousSeriesBySymbol.get(company.symbol);
 
     if (symbolFilterSet && !symbolFilterSet.has(company.symbol)) {
@@ -7487,7 +7493,16 @@ async function main(): Promise<void> {
       quarterlyEps,
       quarterlyNetIncome,
     };
-  });
+  };
+
+  const built = await mapLimit(companies, CONCURRENCY, buildCompany);
+  let missing = built.filter(item => !item).length;
+  while (missing > 0 && reserveCompanies.length) {
+    const candidates = reserveCompanies.splice(0, missing);
+    const replacements = await mapLimit(candidates, CONCURRENCY, buildCompany);
+    built.push(...replacements);
+    missing -= replacements.filter(Boolean).length;
+  }
 
   const indices = fillMissingCompanySeriesFromPrevious(
     built,

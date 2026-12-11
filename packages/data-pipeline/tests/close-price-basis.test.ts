@@ -25,6 +25,22 @@ const prices = [
   { date: '2026-11-05', close: 131.9, source: 'nasdaq' },
 ];
 
+test('a two-cent Yahoo IWM close correction leaves the cached observation intact', () => {
+  const source = 'https://query1.finance.yahoo.com/v8/finance/chart/IWM?interval=1d';
+  const cached = [{ date: '2026-12-08', close: 270.4700012207031, source }];
+  const incoming = [
+    { date: '2026-12-08', close: 270.489990234375, source },
+    { date: '2026-12-09', close: 272.44000244140625, source },
+  ];
+  assert.deepEqual(alignClosePriceBasis('IWM', cached, incoming, '2026-12-09'), incoming);
+  assert.equal(cached[0].close, 270.4700012207031);
+  assert.throws(() => alignClosePriceBasis('IWM', [{ ...cached[0], close: 270.45 }], incoming, '2026-12-09'), /Unverified/);
+  const xleSource = source.replace('/IWM?', '/XLE?');
+  const xle = [{ date: '2026-12-08', close: 62.66999816894531, source: xleSource }];
+  const revisedXle = [{ ...xle[0], close: 62.65999984741211 }];
+  assert.deepEqual(alignClosePriceBasis('XLE', xle, revisedXle, '2026-12-09'), revisedXle);
+});
+
 test('SOXX split-day discontinuity retries a coherent fallback and recovers the missing session', async () => {
   const calls: string[] = [];
   const closes = await fetchGapCloses('SOXX', 'etf', '2026-11-04', '2026-11-05', prices.map(row => row.date), async url => {
