@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T05:17:25.469Z",
+  "generatedAt": "2026-12-11T11:34:52.360Z",
   "source": "free-live-proxy-v6+stockmarketperatio-pe-1+wsj-pe-4+curated-public-fpe-8+vendor-index-fpe-2+ndx-bloomberg-fpe-1+ndx-official-ttm-monthly-1+rut-index-close-1+history-fpe-3+sp500-pb-prefix-1+sp500-wsj-carry-1+sp500-yardeni-refinitiv-fpe-prefix-1+fallback10y+wsj-reconciled",
   "indices": [
     {
@@ -190717,7 +190717,7 @@
           "date": "2026-12-09",
           "pe_ttm": 19.5686,
           "pe_forward": 18.9704,
-          "pb": 5.16,
+          "pb": 5,
           "us10y_yield": 0.035,
           "pe_ttm_estimate": {
             "method": "wsj-index-price-carry",
@@ -190746,7 +190746,7 @@
           "date": "2026-12-10",
           "pe_ttm": 18.96,
           "pe_forward": 18.3772,
-          "pb": 4.9971,
+          "pb": 4.8422,
           "us10y_yield": 0.035,
           "pe_ttm_observation": {
             "source": "wsj-latest",
@@ -335104,14 +335104,14 @@
           "date": "2026-12-09",
           "pe_ttm": 15.6,
           "pe_forward": 14.28,
-          "pb": 3.3,
+          "pb": 3.25,
           "us10y_yield": 0.035
         },
         {
           "date": "2026-12-10",
           "pe_ttm": 15.3464,
           "pe_forward": 14.0479,
-          "pb": 3.2464,
+          "pb": 3.1972,
           "us10y_yield": 0.035,
           "pe_ttm_estimate": {
             "method": "dated-ttm-etf-price-carry",
@@ -374020,14 +374020,14 @@
           "date": "2026-12-09",
           "pe_ttm": 26.02,
           "pe_forward": 23.16,
-          "pb": 5.51,
+          "pb": 5.38,
           "us10y_yield": 0.035
         },
         {
           "date": "2026-12-10",
           "pe_ttm": 25.4961,
           "pe_forward": 22.6937,
-          "pb": 5.3991,
+          "pb": 5.2717,
           "us10y_yield": 0.035,
           "pe_ttm_estimate": {
             "method": "dated-ttm-etf-price-carry",
@@ -412936,14 +412936,14 @@
           "date": "2026-12-09",
           "pe_ttm": 25.41,
           "pe_forward": 21.44,
-          "pb": 4.94,
+          "pb": 4.93,
           "us10y_yield": 0.035
         },
         {
           "date": "2026-12-10",
           "pe_ttm": 24.9985,
           "pe_forward": 21.0928,
-          "pb": 4.86,
+          "pb": 4.8502,
           "us10y_yield": 0.035,
           "pe_ttm_estimate": {
             "method": "dated-ttm-etf-price-carry",
@@ -463044,14 +463044,14 @@
           "date": "2026-12-09",
           "pe_ttm": 13.8,
           "pe_forward": 10.9,
-          "pb": 2.43,
+          "pb": 2.39,
           "us10y_yield": 0.035
         },
         {
           "date": "2026-12-10",
           "pe_ttm": 13.5737,
           "pe_forward": 10.7213,
-          "pb": 2.3902,
+          "pb": 2.3508,
           "us10y_yield": 0.035,
           "pe_ttm_estimate": {
             "method": "dated-ttm-etf-price-carry",
@@ -502649,14 +502649,14 @@
           "date": "2026-12-09",
           "pe_ttm": 15.88,
           "pe_forward": 15.5,
-          "pb": 2.4,
+          "pb": 2.33,
           "us10y_yield": 0.035
         },
         {
           "date": "2026-12-10",
           "pe_ttm": 15.4477,
           "pe_forward": 15.078,
-          "pb": 2.3347,
+          "pb": 2.2666,
           "us10y_yield": 0.035,
           "pe_ttm_estimate": {
             "method": "dated-ttm-etf-price-carry",
@@ -541554,14 +541554,14 @@
           "date": "2026-12-09",
           "pe_ttm": 31.94,
           "pe_forward": 21.61,
-          "pb": 5.05,
+          "pb": 4.92,
           "us10y_yield": 0.035
         },
         {
           "date": "2026-12-10",
           "pe_ttm": 31.2154,
           "pe_forward": 21.1197,
-          "pb": 4.9354,
+          "pb": 4.8084,
           "us10y_yield": 0.035,
           "pe_ttm_estimate": {
             "method": "dated-ttm-etf-price-carry",
@@ -580459,14 +580459,14 @@
           "date": "2026-12-09",
           "pe_ttm": 26.45,
           "pe_forward": 24.11,
-          "pb": 6.37,
+          "pb": 6.14,
           "us10y_yield": 0.035
         },
         {
           "date": "2026-12-10",
           "pe_ttm": 25.4898,
           "pe_forward": 23.2347,
-          "pb": 6.1387,
+          "pb": 5.9171,
           "us10y_yield": 0.035,
           "pe_ttm_estimate": {
             "method": "dated-ttm-etf-price-carry",
@@ -630263,14 +630263,14 @@
           "date": "2026-12-09",
           "pe_ttm": 23.88,
           "pe_forward": 17.56,
-          "pb": 2.79,
+          "pb": 2.69,
           "us10y_yield": 0.035
         },
         {
           "date": "2026-12-10",
           "pe_ttm": 22.9438,
           "pe_forward": 16.8716,
-          "pb": 2.6806,
+          "pb": 2.5845,
           "us10y_yield": 0.035,
           "pe_ttm_estimate": {
             "method": "dated-ttm-etf-price-carry",
@@ -651723,14 +651723,14 @@
           "date": "2026-12-09",
           "pe_ttm": 31.86,
           "pe_forward": 33.91,
-          "pb": 2.62,
+          "pb": 2.57,
           "us10y_yield": 0.035
         },
         {
           "date": "2026-12-10",
           "pe_ttm": 31.2617,
           "pe_forward": 33.2732,
-          "pb": 2.5708,
+          "pb": 2.5217,
           "us10y_yield": 0.035,
           "pe_ttm_estimate": {
             "method": "dated-ttm-etf-price-carry",
@@ -701857,14 +701857,14 @@
           "date": "2026-12-09",
           "pe_ttm": 25.13,
           "pe_forward": 18.73,
-          "pb": 9.4,
+          "pb": 9.02,
           "us10y_yield": 0.035
         },
         {
           "date": "2026-12-10",
           "pe_ttm": 24.0881,
           "pe_forward": 17.9534,
-          "pb": 9.0103,
+          "pb": 8.646,
           "us10y_yield": 0.035,
           "pe_ttm_estimate": {
             "method": "dated-ttm-etf-price-carry",
@@ -740784,14 +740784,14 @@
           "date": "2026-12-09",
           "pe_ttm": 18.37,
           "pe_forward": 18.24,
-          "pb": 2.15,
+          "pb": 2.11,
           "us10y_yield": 0.035
         },
         {
           "date": "2026-12-10",
           "pe_ttm": 18.0171,
           "pe_forward": 17.8896,
-          "pb": 2.1087,
+          "pb": 2.0695,
           "us10y_yield": 0.035,
           "pe_ttm_estimate": {
             "method": "dated-ttm-etf-price-carry",
