@@ -748,7 +748,7 @@ async function fetchCompaniesMarketCapText(url: string, retries: number, timeout
 
 export function parseTopCompanies(html: string): CompanySeed[] {
   const rowRegex =
-    /<td class="rank-td td-right"[^>]*data-sort="(\d+)"[^>]*>[\s\S]*?<\/td><td class="name-td">[\s\S]*?<a href="\/([^"/]+)\/(?:overview|marketcap)\/"[\s\S]*?<div class="company-name">([\s\S]*?)<\/div><div class="company-code">[\s\S]*?<\/span>\s*([^<\s]+)\s*<\/div>[\s\S]*?<\/td><td class="td-right" data-sort="(\d+)"/;
+    /<td class="rank-td td-right"[^>]*data-sort="(\d+)"[^>]*>[\s\S]*?<\/td>\s*<td class="name-td">[\s\S]*?<a href="\/([^"/]+)\/(?:overview|marketcap)\/"[\s\S]*?<div class="company-name">([\s\S]*?)<\/div>\s*<div class="company-code">[\s\S]*?<\/span>\s*([^<\s]+)\s*<\/div>[\s\S]*?<\/td>\s*<td class="td-right" data-sort="(\d+)"/;
 
   const companies: CompanySeed[] = [];
   const seen = new Set<string>();
