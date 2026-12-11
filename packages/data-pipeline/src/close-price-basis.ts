@@ -51,14 +51,14 @@ export function alignClosePriceBasis(symbol: string, cached: CloseObservation[],
   const isYahooClose = (row: CloseObservation) => /^https:\/\/query[12]\.finance\.yahoo\.com\/v8\/finance\/chart\//.test(row.source);
   // Nasdaq and Yahoo can report slightly different closes for the same ETF session.
   // Yahoo also revises previously posted closes. Keep cached observations and
-  // accept same-source rounding/corrections only within two cents and one basis point.
+  // accept same-source rounding/corrections only within two cents and five basis points.
   if (overlaps.every(row => {
     const prior = known.get(row.date)!;
     if (near(prior.close, row.close)) return true;
     if (prior.basisAdjustment || row.basisAdjustment) return false;
     const difference = Math.abs(prior.close / row.close - 1);
     if (isYahooClose(prior) && isYahooClose(row)) {
-      return difference <= 0.0001 && Math.abs(prior.close - row.close) <= 0.02001;
+      return difference <= 0.0005 && Math.abs(prior.close - row.close) <= 0.02001;
     }
     const crossSource = (isNasdaqClose(prior) && isYahooClose(row)) || (isYahooClose(prior) && isNasdaqClose(row));
     return crossSource && difference <= 0.0005;

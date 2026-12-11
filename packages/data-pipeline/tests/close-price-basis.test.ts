@@ -35,6 +35,10 @@ test('a two-cent Yahoo IWM close correction leaves the cached observation intact
   assert.deepEqual(alignClosePriceBasis('IWM', cached, incoming, '2026-12-09'), incoming);
   assert.equal(cached[0].close, 270.4700012207031);
   assert.throws(() => alignClosePriceBasis('IWM', [{ ...cached[0], close: 270.45 }], incoming, '2026-12-09'), /Unverified/);
+  const xleSource = source.replace('/IWM?', '/XLE?');
+  const xle = [{ date: '2026-12-08', close: 62.66999816894531, source: xleSource }];
+  const revisedXle = [{ ...xle[0], close: 62.65999984741211 }];
+  assert.deepEqual(alignClosePriceBasis('XLE', xle, revisedXle, '2026-12-09'), revisedXle);
 });
 
 test('SOXX split-day discontinuity retries a coherent fallback and recovers the missing session', async () => {
