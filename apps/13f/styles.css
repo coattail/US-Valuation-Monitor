@@ -3110,3 +3110,69 @@ body.snapshot-mode .pie-segment path {
     justify-content: flex-start;
   }
 }
+
+/* Shared monitor navigation and catalog contrast */
+:root { color-scheme: dark; --accent: #50e5c1; --text: #edf2f7; --muted: #a3b1c3; --line: #283342; }
+body { background: #0b0f16; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
+.monitor-header, .layout, .footer-note { width: min(1360px,92%); margin-inline: auto; }
+.monitor-header, .monitor-brand, .monitor-header nav, .monitor-header a { display: flex; align-items: center; }
+.monitor-header { gap: 52px; min-height: 68px; border-bottom: 1px solid var(--line); }
+.monitor-header a { color: var(--text); text-decoration: none; }
+.monitor-brand { font-size: 19px; font-weight: 700; letter-spacing: -.75px; gap: 10px; }
+.monitor-header nav { align-self: stretch; gap: 28px; }
+.monitor-header nav a { align-self: stretch; color: var(--muted); font-size: 14px; font-weight: 550; border-bottom: 2px solid transparent; }
+.monitor-header nav a[aria-current], .monitor-header nav a:hover { color: var(--accent); border-color: currentColor; }
+.layout { margin-top: 24px; }
+.catalog-shell, .catalog-meta { background: none; box-shadow: none; padding: 0; border: none; }
+.catalog-head { padding: 0; }
+.catalog-head h1 { font-size: 26px; letter-spacing: -.7px; margin: 0; }
+.catalog-head .hero-desc { margin: 7px 0; font-size: 14px; color: var(--muted); }
+.catalog-tools { margin: 10px 0; gap: 12px; justify-content: flex-start; }
+.catalog-search-input, #catalog-sort, .back-btn, .quarter-picker select, .snapshot-btn {
+  color: var(--text); font: inherit; font-size: 14px; background: #131a25; box-shadow: none;
+  border: 1px solid #354255; border-radius: 8px; min-height: 42px; padding: 0 14px;
+}
+.catalog-search-input { padding-right: 64px; }
+.catalog-search-input:focus, :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.catalog-search-clear { background: #20343a; border: none; color: var(--accent); border-radius: 5px; padding: 6px 9px; }
+.catalog-meta { margin-left: auto; color: var(--muted); }
+.institution-card, .catalog-treemap, .detail-view .panel, .detail-view .holding-card, .detail-stat,
+.evolution-main, .evolution-side, .detail-view .change-card {
+  background: #131a25; border: 1px solid var(--line); border-radius: 13px; box-shadow: none;
+}
+.institution-card { padding: 19px; font-family: inherit; }
+.institution-card:hover, .institution-card.treemap-hit { border-color: #50e5c18c; background: #16232e; box-shadow: none; }
+.institution-main { min-height: 78px; }
+.institution-org { font-weight: 600; letter-spacing: -.3px; overflow-wrap: anywhere; }
+.institution-manager, .institution-quarter, .institution-holdings { color: var(--muted); font-weight: 450; }
+.institution-divider { background: var(--line); margin: 12px 0; }
+.institution-aum { font-size: 19px; font-weight: 600; letter-spacing: -.5px; }
+.institution-tag { background: #50e5c10e; color: var(--accent); border: none; border-radius: 5px; font-size: 12px; letter-spacing: 0; font-weight: 500; }
+.founder-avatar { width: 60px; height: 60px; border: 1px solid #344152; box-shadow: none; border-radius: 50%; }
+.founder-avatar span { background: #263552; }
+@media (max-width: 950px) {
+  .institution-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .catalog-search { flex-basis: 300px; }
+}
+@media (max-width: 680px) {
+  .monitor-header { padding-top: 14px; flex-wrap: wrap; gap: 7px; }
+  .monitor-header nav { width: 100%; height: 44px; }
+  .monitor-header nav a { font-size: 13px; }
+  .monitor-brand { font-size: 16px; }
+  .monitor-brand img { width: 29px; height: 29px; }
+  .catalog-head h1 { font-size: 22px; }
+  .catalog-search { min-width: 100%; }
+  .catalog-search-input { font-size: 16px; }
+  .catalog-search-input::placeholder { font-size: 13px; }
+  .institution-grid { grid-template-columns: minmax(0,1fr); }
+  .institution-main { min-height: 60px; }
+  .catalog-meta { width: auto; }
+  .detail-top-row { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+.catalog-treemap-canvas { min-height: 0; background: #0d141e; }
+.institution-foot { grid-template-columns: 1fr auto; }
+.institution-quarter, .institution-holdings { justify-self: end; }
+.treemap-cell:focus-visible .treemap-block { stroke: #50e5c1; stroke-width: 3px; }
