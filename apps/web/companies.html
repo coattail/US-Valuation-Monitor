@@ -6,58 +6,82 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
-    <title>US Company Valuation Monitor</title>
-    <link rel="stylesheet" href="./styles.css?v=20261128-dated-valuation" />
+    <title>企业估值 · 美股估值监测台</title>
+    <link rel="icon" href="./mark.svg" />
+    <link rel="stylesheet" href="./styles.css?v=20261212" />
+    <link rel="stylesheet" href="./dashboard.css?v=20261212" />
   </head>
   <body data-theme="terminal">
     <a class="skip-link" href="#main-content">跳转到主要内容</a>
     <div class="app-shell">
       <header class="masthead">
-        <a class="brand" href="./index.html" aria-label="US Valuation Monitor 首页">
-          <span class="brand-mark" aria-hidden="true">V<span>／</span></span>
-          <span>US VALUATION <span class="brand-secondary">MONITOR</span></span>
-        </a>
+        <a class="brand" href="./index.html"><img src="./mark.svg" width="34" height="34" alt="" />Valuation Monitor</a>
         <nav class="board-tabs" aria-label="估值模块">
-          <a class="board-tab" href="./index.html">
-            <span class="board-tab-title">指数估值</span>
-            <span class="board-tab-desc">INDICES</span>
-          </a>
-          <a class="board-tab is-active" href="./companies.html" aria-current="page">
-            <span class="board-tab-title">企业估值</span>
-            <span class="board-tab-desc">TOP 100</span>
-          </a>
+          <a class="board-tab" href="./index.html">指数估值</a>
+          <a class="board-tab is-active" aria-current="page" href="./companies.html">企业估值</a>
+          <a class="board-tab" href="../13f/">13F 持仓</a>
         </nav>
+        <div class="status"><i></i><span>更新于</span> <time id="updated-chip">正在读取数据…</time></div>
+        <button id="hot-refresh-btn" class="btn ghost hot-refresh-btn" type="button">刷新数据</button>
+        <button type="button" class="tab icon-button" data-view="settings" aria-pressed="false" aria-controls="view-settings" aria-label="偏好设置" title="偏好设置" data-icon="settings"></button>
       </header>
       <main id="main-content" tabindex="-1">
-      <header class="app-header">
-        <div class="hero-main">
-          <h1>美国企业估值监测台</h1>
-          <p class="subtitle">美股市值 Top 100 · 估值水平与历史位置</p>
-        </div>
-        <div class="header-actions">
-          <button id="hot-refresh-btn" class="btn ghost hot-refresh-btn" type="button">刷新数据</button>
-          <div class="update-status"><span class="update-label">最近数据更新</span><div id="updated-chip" class="status-chip">正在读取数据…</div></div>
-        </div>
-      </header>
-
-      <nav class="view-tabs" aria-label="分析视图">
-        <button class="tab is-active" data-view="overview" aria-pressed="true" aria-controls="view-overview" type="button">总览</button>
-        <button class="tab" data-view="detail" aria-pressed="false" aria-controls="view-detail" type="button">公司详情</button>
-        <button class="tab" data-view="compare" aria-pressed="false" aria-controls="view-compare" type="button">对比分析</button>
-        <button class="tab" data-view="settings" aria-pressed="false" aria-controls="view-settings" type="button">偏好设置</button>
-      </nav>
+      <div class="workspace-bar">
+        <h1>美股企业估值</h1>
+        <span id="snapshot-date" class="snapshot-date"></span>
+        <nav class="view-tabs" aria-label="分析视图">
+          <button class="tab is-active" data-view="overview" data-icon="grid" aria-pressed="true" aria-controls="view-overview" type="button">总览</button>
+          <button class="tab" data-view="detail" data-icon="trend" aria-pressed="false" aria-controls="view-detail" type="button">企业详情</button>
+          <button class="tab" data-view="compare" data-icon="compare" aria-pressed="false" aria-controls="view-compare" type="button">对比分析</button>
+        </nav>
+      </div>
 
       <section id="view-overview" class="view-panel is-active">
-        <article class="panel">
-          <div class="filter-row">
-            <h2>企业概览 <span id="result-count" class="result-count" aria-live="polite"></span></h2>
+        <div class="overview-visuals">
+          <article class="trend-box">
+            <div class="chart-top">
+              <div class="trend-picker">
+                <h2 id="trend-name">估值走势</h2><span data-icon="down"></span>
+                <select id="trend-select" aria-label="切换趋势图企业"></select>
+              </div>
+              <div class="periods" role="group" aria-label="市盈率历史区间">
+                <button data-years="1" aria-pressed="true">1年</button>
+                <button data-years="3" aria-pressed="false">3年</button>
+                <button data-years="5" aria-pressed="false">5年</button>
+                <button data-years="10" aria-pressed="false">10年</button>
+              </div>
+            </div>
+            <div id="trend-quote" class="trend-quote"></div>
+            <div id="trend-plot" role="img" aria-label="市盈率历史走势"></div>
+            <div id="plot-status" role="status">正在加载走势…</div>
+          </article>
+          <article class="distribution">
+            <div class="chart-top">
+              <h2>估值分布</h2>
+              <button class="method" data-icon="info" aria-haspopup="dialog">分位规则</button>
+            </div>
+            <div class="distribution-body">
+              <div class="ring" id="ring"></div>
+              <div id="bands" aria-label="按估值状态筛选" role="group"></div>
+            </div>
+            <p class="distribution-note">按 PE (TTM) 近十年分位统计</p>
+          </article>
+        </div>
+        <dialog id="method-dialog" aria-labelledby="method-title">
+          <div class="chart-top"><h2 id="method-title">估值判断规则</h2><form method="dialog"><button class="icon-button" data-icon="close" aria-label="关闭"></button></form></div>
+          <div class="valuation-method-body">
+              <p><strong>低估：≤20%</strong>，位于历史较低区间；<strong>合理：&gt;20% 且 &lt;80%</strong>，位于历史常态区间；<strong>高估：≥80%</strong>，位于历史较高区间。边界值按未四舍五入的百分位判定。</p>
+              <p>概览以 PE（TTM）的近十年百分位判断，窗口约 2,520 个交易日；不足十年时使用可用历史。详情和对比使用所选指标、所选区间的百分位。缺失或非正估值倍数不参与状态判断。</p>
+              <p>这是本项目的相对估值分档。“合理”表示历史常态，不代表内在价值已被验证；盈利增长、周期与利率仍需结合分析。<a href="https://www.morningstar.com/stocks/how-determine-what-stock-is-worth" target="_blank" rel="noopener noreferrer">了解估值倍数的局限 ↗</a></p>
+            </div>
+        </dialog>
+        <article class="panel market-list">
+          <div class="list-tools">
+            <h2>企业列表 <span id="result-count" class="result-count" aria-live="polite"></span></h2>
             <div class="group-filters" role="group" aria-label="企业范围">
               <button type="button" class="filter-chip" data-group="all" aria-pressed="true">全部</button>
               <button type="button" class="filter-chip" data-group="watchlist" aria-pressed="false">自选</button>
             </div>
-            <button id="overview-compare-open" class="btn ghost compare-shortcut" type="button" disabled>对比已选（0/8）</button>
-          </div>
-          <div class="toolbar-grid">
             <label hidden>
               组别
               <select id="overview-group-filter" tabindex="-1" aria-hidden="true">
@@ -65,38 +89,33 @@
                 <option value="watchlist">仅自选</option>
               </select>
             </label>
-            <label>
-              排序
-              <select id="overview-sort-select">
-                <option value="market_cap_desc">市值从高到低</option>
-                <option value="percentile_desc">十年分位从高到低</option>
-                <option value="percentile_asc">十年分位从低到高</option>
-                <option value="pe_desc">PE 从高到低</option>
-                <option value="pe_asc">PE 从低到高</option>
-                <option value="pb_desc">PB 从高到低</option>
-                <option value="pb_asc">PB 从低到高</option>
-                <option value="peg_asc">PEG 从低到高</option>
+            <div class="list-buttons">
+              <label class="search-field" data-icon="search">
+                <input id="overview-search" type="search" placeholder="搜索企业或代码" aria-label="搜索企业或代码" autocomplete="off" /><kbd>/</kbd>
+              </label>
+              <label class="sort-field" data-icon="sort" title="排序">
+                <select id="overview-sort-select" aria-label="排序">
+                <option value="market_cap_desc">市值 ↓</option>
+                <option value="percentile_desc">十年分位 ↓</option>
+                <option value="percentile_asc">十年分位 ↑</option>
+                <option value="pe_desc">PE  ↓</option>
+                <option value="pe_asc">PE  ↑</option>
+                <option value="pb_desc">PB  ↓</option>
+                <option value="pb_asc">PB  ↑</option>
+                <option value="peg_asc">PEG  ↑</option>
                 <option value="name">名称 A-Z</option>
               </select>
-            </label>
-            <label>
-              搜索
-              <input id="overview-search" type="text" placeholder="搜索公司名称或股票代码…" />
-            </label>
-            <button id="overview-clear" class="btn ghost" type="button">清空筛选</button>
-          </div>
-          <div class="overview-context">
-            <span>PE 历史分位 · 近十年 <span id="snapshot-date" class="snapshot-date"></span></span>
-            <div class="valuation-legend" aria-label="估值状态说明"><span class="low">低估 ≤20%</span><span class="neutral">合理 20%–80%</span><span class="high">高估 ≥80%</span></div>
-          </div>
-          <details class="valuation-method">
-            <summary>估值判断规则 <span>历史相对位置</span></summary>
-            <div class="valuation-method-body">
-              <p><strong>低估：≤20%</strong>，位于历史较低区间；<strong>合理：&gt;20% 且 &lt;80%</strong>，位于历史常态区间；<strong>高估：≥80%</strong>，位于历史较高区间。边界值按未四舍五入的百分位判定。</p>
-              <p>概览以 PE（TTM）的近十年百分位判断，窗口约 2,520 个交易日；不足十年时使用可用历史。详情和对比使用所选指标、所选区间的百分位。缺失或非正估值倍数不参与状态判断。</p>
-              <p>这是本项目的相对估值分档。“合理”表示历史常态，不代表内在价值已被验证；盈利增长、周期与利率仍需结合分析。<a href="https://www.morningstar.com/stocks/how-determine-what-stock-is-worth" target="_blank" rel="noopener noreferrer">了解估值倍数的局限 ↗</a></p>
+              </label>
+              <div class="layouts" role="group" aria-label="展示方式">
+                <button type="button" data-layout="list" data-icon="list" title="列表" aria-label="列表"></button>
+                <button type="button" data-layout="cards" data-icon="grid" title="卡片" aria-label="卡片"></button>
+              </div>
+              <button id="overview-compare-open" class="btn compare-shortcut" type="button" disabled data-icon="compare">对比 <span id="selection-count">0</span></button>
             </div>
-          </details>
+          </div>
+          <div class="filter-state" hidden>
+            <span></span><button id="overview-clear" data-icon="close" type="button">清空筛选</button>
+          </div>
           <div id="snapshot-grid" class="snapshot-grid"><div class="empty-state" role="status"><strong>正在加载估值数据</strong><p>请稍候，市场快照即将呈现。</p></div></div>
           <noscript><p class="empty-state">请启用 JavaScript 以查看估值数据和交互图表。</p></noscript>
           <div class="overview-footer">
@@ -266,6 +285,6 @@
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-    <script type="module" src="./company-app.js?v=20261128-delayed-company-date"></script>
+    <script type="module" src="./company-app.js?v=20261212"></script>
   </body>
 </html>

@@ -14,7 +14,7 @@ export function regimeLabel(regime) {
 }
 
 export function percentileColor(percentile) {
-  return { low: "#62d5b0", neutral: "#ddc086", high: "#f28b94", unavailable: "#96a2b3" }[regimeFromPercentile(percentile)];
+  return { low: "#50e5c1", neutral: "#90adff", high: "#ff8c90", unavailable: "#96a2b3" }[regimeFromPercentile(percentile)];
 }
 
 export function snapshotPercentile(row) {
