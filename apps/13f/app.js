@@ -2664,7 +2664,7 @@ function renderInteractivePie(segments, palette) {
       ${arcs}
       <circle class="pie-center" cx="${cx}" cy="${cy}" r="45"></circle>
       <text class="pie-center-value" x="${cx}" y="${cy - 2}" text-anchor="middle">${centerCount}</text>
-      <text class="pie-center-label" x="${cx}" y="${cy + 17}" text-anchor="middle">持仓</text>
+      <text class="pie-center-label" x="${cx}" y="${cy + 17}" text-anchor="middle">Holdings</text>
     </svg>
   `;
 }
@@ -2690,9 +2690,10 @@ async function loadSecHistoryData() {
     const resp = await fetch("./data/sec-13f-history.json?v=20260222-sec1999v2", {
       cache: "no-store",
     });
-    if (!resp.ok) throw new Error(`SEC data HTTP ${resp.status}`);
+    if (!resp.ok) {
+      return;
+    }
     const payload = await resp.json();
-    if (!payload.managers?.length) throw new Error("Empty SEC data");
     const historyById = new Map();
     const availableIds = new Set();
     const availableQuartersByInvestorId = new Map();
@@ -2743,10 +2744,6 @@ async function loadSecHistoryData() {
     renderAll();
   } catch (error) {
     console.warn("SEC history data not loaded", error);
-    elements.catalogMeta.textContent = "无法加载持仓数据";
-    elements.institutionGrid.innerHTML = '<button class="back-btn" type="button">重新加载</button>';
-    elements.institutionGrid.querySelector("button").onclick = () => location.reload();
-    elements.institutionTreemap.innerHTML = "";
   }
 }
 
@@ -3099,7 +3096,7 @@ function renderStyleRadarPanel() {
 
   const snapshot = getDisplaySnapshot(investor, state.quarter);
   if (!snapshot) {
-    elements.styleRadarPanel.innerHTML = `<div class="empty">本季暂无 13F 持仓数据.</div>`;
+    elements.styleRadarPanel.innerHTML = `<div class="empty">No 13F holdings data available for this quarter.</div>`;
     return;
   }
 
@@ -3432,7 +3429,7 @@ function renderAumTrendPanel() {
 
   const series = getInvestorAumSeries(investor);
   if (series.length < 2) {
-    elements.aumTrendPanel.innerHTML = `<div class="empty">申报历史不足，暂无走势可展示。</div>`;
+    elements.aumTrendPanel.innerHTML = `<div class="empty">Insufficient filing history to draw this trend.</div>`;
     return;
   }
 
@@ -3599,19 +3596,19 @@ function renderAumTrendPanel() {
     <div class="aum-trend-shell">
       <div class="aum-trend-summary">
         <div class="trend-metric">
-          <span>期初持仓市值</span>
+          <span>Starting Holdings Net Assets</span>
           <strong>${valueText(first.total)}</strong>
           <em>${formatQuarter(first.quarter)}</em>
         </div>
         <div class="trend-metric">
-          <span>最近持仓市值</span>
+          <span>Latest Holdings Net Assets</span>
           <strong>${valueText(last.total)}</strong>
           <em>${formatQuarter(last.quarter)} · ${last.filingDate}</em>
         </div>
         <div class="trend-metric ${positiveTone ? "up" : "down"}">
-          <span>累计市值变动</span>
+          <span>Cumulative Change</span>
           <strong>${formatPct(cumulative, 1, false)}</strong>
-          <em>${multiple > 0 ? `${round(multiple, 2)}x` : "--"}（相对期初）</em>
+          <em>${multiple > 0 ? `${round(multiple, 2)}x` : "--"} since inception</em>
         </div>
       </div>
       <div class="mountain-wrap">
@@ -3763,9 +3760,9 @@ function renderInstitutionGrid() {
     elements.catalogSearchClearBtn.disabled = !searchQuery;
   }
   if (!state.secHistoryLoaded) {
-    elements.institutionGrid.innerHTML = `<div class="empty catalog-empty">正在读取 SEC 持仓数据…</div>`;
+    elements.institutionGrid.innerHTML = `<div class="empty catalog-empty">Loading SEC filing data...</div>`;
     if (elements.catalogMeta) {
-      elements.catalogMeta.textContent = "正在加载机构…";
+      elements.catalogMeta.textContent = "Loading institutions...";
     }
     if (elements.catalogSearchInput) {
       elements.catalogSearchInput.disabled = true;
@@ -3785,23 +3782,17 @@ function renderInstitutionGrid() {
       latest,
       styleTag,
       latestTotal: latest?.snapshot?.total ?? -1,
-      holdingsCount: latest?.snapshot?.holdings.filter(item => item.key !== "OTHER").length ?? 0,
       searchText: getInvestorCatalogSearchText(inv, latest, styleTag),
     };
-  });
-  const order = document.getElementById("catalog-sort").value;
-  sortedInvestors.sort((a, b) => {
-    if (order === "name") return a.inv.org.localeCompare(b.inv.org);
-    if (order === "count") return b.holdingsCount - a.holdingsCount;
-    return b.latestTotal - a.latestTotal;
-  });
+  }).sort((a, b) => b.latestTotal - a.latestTotal);
   const visibleInvestors = searchTokens.length
     ? sortedInvestors.filter((entry) => searchTokens.every((token) => entry.searchText.includes(token)))
     : sortedInvestors;
 
-  const cards = visibleInvestors.map(({ inv, latest, styleTag, holdingsCount }) => {
+  const cards = visibleInvestors.map(({ inv, latest, styleTag }) => {
     const latestQuarter = latest ? formatQuarter(latest.quarter) : "--";
-    const latestAum = latest ? `USD ${formatB(latest.snapshot.total)}B` : "市值暂无";
+    const latestAum = latest ? `${formatB(latest.snapshot.total)}B AUM` : "AUM --";
+    const holdingsCount = latest ? latest.snapshot.holdings.filter((item) => item.key !== "OTHER").length : 0;
     const avatarUrl = FOUNDER_AVATAR_BY_ID[inv.id] || "";
     const avatarObjectPosition = AVATAR_OBJECT_POSITION_BY_ID[inv.id] || "50% 50%";
     const avatarObjectFit = AVATAR_OBJECT_FIT_BY_ID[inv.id] || "cover";
@@ -3831,7 +3822,7 @@ function renderInstitutionGrid() {
           <span class="institution-aum">${latestAum}</span>
           <span class="institution-quarter">${latestQuarter}</span>
           <span class="institution-tag">${styleTag}</span>
-          <span class="institution-holdings">${holdingsCount} 项持仓${focusActive && isTreemapHit ? " · 匹配" : ""}</span>
+          <span class="institution-holdings">${holdingsCount} Holdings${focusActive && isTreemapHit ? " · Match" : ""}</span>
         </div>
       </button>
     `;
@@ -3841,8 +3832,8 @@ function renderInstitutionGrid() {
     ? cards.join("")
     : `<div class="empty catalog-empty">${
         searchTokens.length
-          ? `没有与“${escapeHtml(searchQuery)}”匹配的机构。`
-          : "暂无机构数据"
+          ? `No institutions matched "${escapeHtml(searchQuery)}".`
+          : "No institutions available."
       }</div>`;
   bindFounderAvatarFallback();
 
@@ -3850,9 +3841,9 @@ function renderInstitutionGrid() {
     const totalCount = sortedInvestors.length;
     const shownCount = cards.length;
     if (searchTokens.length && shownCount !== totalCount) {
-      elements.catalogMeta.textContent = `${shownCount}/${totalCount} 家机构`;
+      elements.catalogMeta.textContent = `${shownCount}/${totalCount} institutions`;
     } else {
-      elements.catalogMeta.textContent = `${shownCount} 家机构`;
+      elements.catalogMeta.textContent = `${shownCount} institutions available`;
     }
   }
 }
@@ -4070,20 +4061,21 @@ function renderCatalogTreemap() {
         .join("");
       elements.institutionTreemapMeta.innerHTML = `
         <div class="treemap-focus-row">
-          <span class="treemap-focus-title">当前选择</span>
+          <span class="treemap-focus-title">Focused:</span>
           <span class="treemap-focus-value">${escapeHtml(focusItem?.display || state.catalogTreemapFocusKey)}</span>
           <span class="treemap-focus-value">Heat ${round(((focusItem && focusItem.heatScore) || 0) * 100, 1)}%</span>
           <span class="treemap-focus-value">${formatPct(focusItem?.avgWeight || 0, 2, false)} avg (all)</span>
           <span class="treemap-focus-value">${formatB(focusItem?.value || 0)}B</span>
-          <span class="treemap-focus-value">${focusItem?.institutions || 0} 家机构</span>
-          <button type="button" class="treemap-clear-btn" data-action="clear-treemap-focus">清除选择</button>
+          <span class="treemap-focus-value">${focusItem?.institutions || 0} institutions</span>
+          <button type="button" class="treemap-clear-btn" data-action="clear-treemap-focus">Clear</button>
         </div>
         ${chips ? `<div class="treemap-focus-chips">${chips}</div>` : ""}
       `;
     } else {
       elements.institutionTreemapMeta.innerHTML = `
         <div class="treemap-hint-row">
-          <span class="treemap-hint-next">点击区块，高亮持有该股票的机构。</span>
+          <span>Area metric: weighted heat score from coverage, average weight (all institutions), and aggregated value.</span>
+          <span class="treemap-hint-next">Click a block to highlight related institutions.</span>
         </div>
       `;
     }
@@ -4093,22 +4085,30 @@ function renderCatalogTreemap() {
     if (elements.institutionTreemapMeta) {
       elements.institutionTreemapMeta.innerHTML = "";
     }
-    elements.institutionTreemap.innerHTML = `<div class="treemap-empty">正在加载持仓热力图…</div>`;
+    elements.institutionTreemap.innerHTML = `<div class="treemap-empty">Treemap will appear after SEC filing data is loaded.</div>`;
     return;
   }
 
-  const compact = window.matchMedia("(max-width: 680px)").matches;
-  const width = compact ? 480 : 1200;
-  const height = compact ? 590 : 420;
+  const width = 1200;
+  const height = 420;
   const cellGap = 2;
   const cells = buildTreemapLayout(items, width, height, "heatScore");
-  const palette = ["#16776e", "#294d90", "#614990", "#1e667f", "#3a5994", "#2c7773"];
+  const palette = makeVividPalette("#6f7ce9", cells.length);
 
   const gradientDefs = cells
     .map((_, idx) => {
-      const midColor = palette[idx % palette.length];
-      const topColor = midColor;
-      const bottomColor = "#182c49";
+      const baseHsl = rgbToHsl(hexToRgb(palette[idx]));
+      const hueShiftSeq = [0, 14, -12, 22, -18, 30, -24, 38];
+      const hue = (baseHsl.h + hueShiftSeq[idx % hueShiftSeq.length] + Math.floor(idx / hueShiftSeq.length) * 5 + 360) % 360;
+      const topColor = rgbToHex(
+        hslToRgb(hue, clamp(baseHsl.s * 0.92 + 0.04, 0.46, 0.95), clamp(baseHsl.l + 0.18, 0.5, 0.82))
+      );
+      const midColor = rgbToHex(
+        hslToRgb((hue + 10) % 360, clamp(baseHsl.s * 0.84 + 0.03, 0.42, 0.9), clamp(baseHsl.l + 0.02, 0.36, 0.72))
+      );
+      const bottomColor = rgbToHex(
+        hslToRgb((hue - 6 + 360) % 360, clamp(baseHsl.s * 0.88 + 0.04, 0.44, 0.92), clamp(baseHsl.l - 0.08, 0.28, 0.62))
+      );
       return `
         <linearGradient id="tm-grad-${idx}" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stop-color="${topColor}" />
@@ -4265,7 +4265,7 @@ function renderCatalogTreemap() {
       const title = `${cell.display} | ${heatLabel} | ${avgWeightLabel} | ${valueLabel} | ${instLabel}`;
 
       return `
-        <g tabindex="0" role="button" aria-label="${escapeHtml(title)}" aria-pressed="${Boolean(isActive)}" class="treemap-cell${isActive ? " is-active" : ""}${isMuted ? " is-muted" : ""}" data-key="${escapeHtml(cell.key)}">
+        <g class="treemap-cell${isActive ? " is-active" : ""}${isMuted ? " is-muted" : ""}" data-key="${escapeHtml(cell.key)}">
           <rect class="treemap-block" x="${x}" y="${y}" width="${w}" height="${h}" rx="${cornerRadius}" ry="${cornerRadius}" fill="url(#tm-grad-${idx})" />
           <rect class="treemap-metal-sheen" x="${x}" y="${y}" width="${w}" height="${h}" rx="${cornerRadius}" ry="${cornerRadius}" fill="url(#tm-sheen-${idx})"></rect>
           <rect class="treemap-rim" x="${x}" y="${y}" width="${w}" height="${h}" rx="${cornerRadius}" ry="${cornerRadius}" stroke="url(#tm-rim-${idx})"></rect>
@@ -4305,7 +4305,7 @@ function renderCatalogTreemap() {
     .join("");
 
   elements.institutionTreemap.innerHTML = `
-    <svg viewBox="0 0 ${width} ${height}" role="group" aria-label="热门持仓热力图">
+    <svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Popular holdings treemap">
       <defs>
         ${gradientDefs}
       </defs>
@@ -4318,16 +4318,6 @@ function renderCatalogTreemap() {
 function bindCatalogTreemapInteractions() {
   if (elements.institutionTreemap && elements.institutionTreemap.dataset.bound !== "1") {
     elements.institutionTreemap.dataset.bound = "1";
-    window.matchMedia("(max-width: 680px)").addEventListener("change", () => {
-      if (state.view === "list" && state.secHistoryLoaded) renderCatalogTreemap();
-    });
-    elements.institutionTreemap.addEventListener("keydown", event => {
-      const key = event.target.dataset.key;
-      if (!key || !["Enter", " "].includes(event.key)) return;
-      event.preventDefault();
-      applyCatalogTreemapFocus(state.catalogTreemapFocusKey === key ? "" : key);
-      elements.institutionTreemap.querySelector(`[data-key="${CSS.escape(key)}"]`)?.focus();
-    });
     elements.institutionTreemap.addEventListener("pointermove", (event) => {
       const target = event.target;
       const cell = target && typeof target.closest === "function" ? target.closest(".treemap-cell[data-key]") : null;
@@ -4408,26 +4398,11 @@ function renderQuarterSelector() {
 }
 
 function bindControlActions() {
-  document.getElementById("catalog-sort").addEventListener("change", renderInstitutionGrid);
-  document.addEventListener("keydown", event => {
-    if (state.view === "list" && event.key === "/" && !event.ctrlKey && !event.metaKey &&
-        !event.target.matches("input,select,textarea") && !elements.catalogSearchInput.disabled) {
-      event.preventDefault();
-      elements.catalogSearchInput.focus();
-      elements.catalogSearchInput.select();
-    }
-  });
   if (elements.catalogSearchInput) {
     elements.catalogSearchInput.addEventListener("input", (event) => {
       setCatalogSearchQuery(event.target.value || "");
     });
     elements.catalogSearchInput.addEventListener("keydown", (event) => {
-      if (event.isComposing) return;
-      if (event.key === "Enter" && elements.institutionGrid.querySelectorAll(".institution-card").length === 1) {
-        event.preventDefault();
-        elements.institutionGrid.querySelector(".institution-card").click();
-        return;
-      }
       if (event.key !== "Escape" || !state.catalogSearchQuery) {
         return;
       }
@@ -4466,8 +4441,7 @@ function bindControlActions() {
 
       showDetailView();
       renderAll();
-      elements.backToListBtn.focus({ preventScroll: true });
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
   }
 
@@ -4475,7 +4449,7 @@ function bindControlActions() {
     elements.backToListBtn.addEventListener("click", () => {
       showCatalogView();
       renderAll();
-      elements.institutionGrid.querySelector(`[data-investor="${CSS.escape(state.activeInvestorId)}"]`)?.focus();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
   }
 
@@ -4520,7 +4494,7 @@ function renderDetailHeader() {
   if (elements.detailLinks) {
     const website = OFFICIAL_WEBSITE_BY_ID[investor.id] || "";
     if (website) {
-      elements.detailLinks.innerHTML = `<a class="detail-link-btn" href="${website}" target="_blank" rel="noopener noreferrer">机构官网</a>`;
+      elements.detailLinks.innerHTML = `<a class="detail-link-btn" href="${website}" target="_blank" rel="noopener noreferrer">Official Website</a>`;
       elements.detailLinks.hidden = false;
     } else {
       elements.detailLinks.innerHTML = "";
@@ -4529,14 +4503,14 @@ function renderDetailHeader() {
   }
 
   const statRows = [
-    { label: "报告期", value: formatQuarter(state.quarter) },
-    { label: "季末持仓市值", value: current ? `${formatB(current.total)}B` : "--" },
+    { label: "Current Quarter", value: formatQuarter(state.quarter) },
+    { label: "Quarter-End Net Assets", value: current ? `${formatB(current.total)}B` : "--" },
     {
-      label: "持仓数量",
+      label: "Holdings Count",
       value: current ? `${current.holdings.filter((item) => item.key !== "OTHER").length}` : "--",
     },
     {
-      label: "最近披露",
+      label: "Latest Filing",
       value: latest ? `${formatQuarter(latest.quarter)} (${latest.snapshot.filingDate})` : "--",
     },
   ];
@@ -4571,10 +4545,10 @@ function renderHoldingsCards() {
             <div class="holding-card-head">
               <span class="investor-tag" style="--tag-color:${inv.color}">${inv.org}</span>
               <div class="holding-card-actions">
-                <p class="holding-card-meta">${formatQuarter(state.quarter)} | 本季暂无 13F 申报</p>
+                <p class="holding-card-meta">${formatQuarter(state.quarter)} | No 13F filing for this quarter</p>
               </div>
             </div>
-            <div class="empty">本季暂无 13F 持仓数据</div>
+            <div class="empty">No 13F holdings data available for this quarter</div>
           </article>
         `;
       }
@@ -4636,7 +4610,7 @@ function renderHoldingsCards() {
             </span>
             <div class="holding-card-actions">
               <p class="holding-card-meta">
-                ${inv.manager} | ${formatQuarter(state.quarter)} | 持仓市值 ${formatB(snapshot.total)}B | ${companyHoldings.length} 项持仓 | SEC 13F
+                ${inv.manager} | ${formatQuarter(state.quarter)} | Net Assets ${formatB(snapshot.total)}B | ${companyHoldings.length} holdings | SEC 13F
               </p>
             </div>
           </div>
@@ -4646,10 +4620,10 @@ function renderHoldingsCards() {
                 <table>
                   <thead>
                     <tr>
-                      <th>证券</th>
-                      <th>权重</th>
-                      <th>市值 (${unit.short})</th>
-                      <th>环比变动</th>
+                      <th>Security</th>
+                      <th>Weight</th>
+                      <th>Mkt Value (${unit.short})</th>
+                      <th>QoQ Delta</th>
                     </tr>
                   </thead>
                   <tbody>${rows}</tbody>
@@ -4660,7 +4634,7 @@ function renderHoldingsCards() {
                   ? `
                 <div class="table-actions">
                   <button class="expand-btn" data-investor="${inv.id}">
-                    ${expanded ? "收起" : "展开全部"}
+                    ${expanded ? "Collapse" : "Expand All"}
                   </button>
                 </div>
               `
@@ -4721,7 +4695,7 @@ function renderChangesCards() {
             <span class="investor-tag" style="--tag-color:${inv.color}">${inv.org}</span>
             <p>${inv.manager}</p>
           </div>
-          <div class="changes-empty">本季暂无 13F 持仓数据</div>
+          <div class="changes-empty">No 13F holdings data available for this quarter</div>
         </article>
       `;
     }
@@ -4744,7 +4718,7 @@ function renderChangesCards() {
         return `
           <section class="change-group ${toneClass}">
             <h4>${title}</h4>
-            <p class="changes-empty">本季暂无明显变化</p>
+            <p class="changes-empty">No material changes this quarter</p>
           </section>
         `;
       }
@@ -4771,14 +4745,14 @@ function renderChangesCards() {
         <section class="change-group ${toneClass}">
           <div class="change-group-head">
             <h4>${title}</h4>
-            <p>${rows.length} 项 · 合计 ${formatByUnit(total, unit)} ${unit.short}</p>
+            <p>${rows.length} items | Total ${formatByUnit(total, unit)} ${unit.short}</p>
           </div>
           <div class="change-grid-head">
             <span>#</span>
-            <span>公司</span>
-            <span>金额 <em>(${unit.short})</em></span>
-            <span>股数变化</span>
-            <span>当前权重</span>
+            <span>Company</span>
+            <span>Amount <em>(${unit.short})</em></span>
+            <span>Share Change</span>
+            <span>Current Weight</span>
           </div>
           <ol class="change-pro-list">${list}</ol>
         </section>
@@ -4794,28 +4768,28 @@ function renderChangesCards() {
           </div>
           <div class="change-metrics">
             <div class="change-metric up">
-              <span>增仓总额</span>
+              <span>Total Adds</span>
               <strong>${formatByUnit(addTotal, unit)} ${unit.short}</strong>
-              <em>${addRows.length} 项</em>
+              <em>${addRows.length} items</em>
             </div>
             <div class="change-metric down">
-              <span>减仓总额</span>
+              <span>Total Trims</span>
               <strong>${formatByUnit(cutTotal, unit)} ${unit.short}</strong>
-              <em>${cutRows.length} 项</em>
+              <em>${cutRows.length} items</em>
             </div>
             <div class="change-metric ${netFlow >= 0 ? "up" : "down"}">
-              <span>净变动</span>
+              <span>Net Change</span>
               <strong>${formatDeltaByUnit(netFlow, unit)}</strong>
             </div>
           </div>
         </div>
         <div class="change-highlights">
-          <span>最大增仓 · ${topAdd}</span>
-          <span>最大减仓 · ${topCut}</span>
+          <span>Top Add: ${topAdd}</span>
+          <span>Top Trim: ${topCut}</span>
         </div>
         <div class="change-groups">
-          ${renderGroup("增仓排名", "up", addRows)}
-          ${renderGroup("减仓排名", "down", cutRows)}
+          ${renderGroup("Add Ranking (by buy intensity)", "up", addRows)}
+          ${renderGroup("Trim Ranking (by sell intensity)", "down", cutRows)}
         </div>
       </article>
     `;
@@ -4869,24 +4843,21 @@ async function captureDetailSnapshot() {
   if (!btn || !elements.detailView || state.view !== "detail") {
     return;
   }
+  if (typeof window.html2canvas !== "function") {
+    btn.textContent = "Snapshot tool unavailable";
+    setTimeout(() => {
+      btn.textContent = "Download Snapshot";
+    }, 1200);
+    return;
+  }
 
   const prevScrollX = window.scrollX;
   const prevScrollY = window.scrollY;
 
   btn.disabled = true;
-  btn.textContent = "正在生成…";
+  btn.textContent = "Rendering...";
 
   try {
-    if (typeof window.html2canvas !== "function") {
-      await new Promise((resolve, reject) => {
-        const script = document.createElement("script");
-        script.src = "https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js";
-        script.onload = resolve;
-        script.onerror = reject;
-        document.head.append(script);
-      });
-    }
-    if (state.view !== "detail") { btn.textContent = "下载快照"; return; }
     document.body.classList.add("snapshot-mode");
     await waitDoubleFrame();
     await waitMs(260);
@@ -4915,15 +4886,15 @@ async function captureDetailSnapshot() {
     link.click();
     link.remove();
 
-    btn.textContent = "快照已下载";
+    btn.textContent = "Snapshot Downloaded";
     setTimeout(() => {
-      btn.textContent = "下载快照";
+      btn.textContent = "Download Snapshot";
     }, 1000);
   } catch (error) {
     console.error("snapshot capture failed", error);
-    btn.textContent = "下载失败，请重试";
+    btn.textContent = "Snapshot Failed";
     setTimeout(() => {
-      btn.textContent = "下载快照";
+      btn.textContent = "Download Snapshot";
     }, 1200);
   } finally {
     document.body.classList.remove("snapshot-mode");

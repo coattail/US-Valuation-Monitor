@@ -1,22 +1,25 @@
-import { initDashboard, initViewNavigation, numericSort } from "./dashboard.js?v=20261212";
 import { detailChartFrame } from "./detail-chart-ui.js?v=20261014-simple-chart-layout-v1";
-import { percentileColor, regimeFromPercentile, regimeLabel, snapshotPercentile } from "./valuation-policy.js?v=20261212";
+import { percentileColor, regimeFromPercentile, regimeLabel, snapshotPercentile, snapshotBadge } from "./valuation-policy.js?v=20261128-dated-valuation";
 import { initAnalysisUI, formatAxisTick, createSeriesColors, resolveDetailRange, detailRangeCaption } from "./analysis-ui.js?v=20261025-object-list";
-let analysisUI, dashboard, switchView;
+let analysisUI;
 const SNAPSHOT_PATH_CANDIDATES = [
-  "../../data/standardized/company-valuation-snapshot.json",
   "/data/standardized/company-valuation-snapshot.json",
+  "../../data/standardized/company-valuation-snapshot.json",
   "./company-valuation-snapshot.json",
 ];
 
 const SERIES_PATH_CANDIDATES = [
-  "../../data/standardized/company-series",
   "/data/standardized/company-series",
+  "../../data/standardized/company-series",
   "./company-series",
 ];
 const ECHARTS_LOCAL_URL = new URL("./vendor/echarts.min.js", import.meta.url).href;
 const COMPANY_LOGO_BASE_URL = new URL("./assets/company-logos/64/", import.meta.url);
 const COMPANY_LOGO_FALLBACK_URL = new URL("./assets/company-logos/64/_default.svg", import.meta.url).href;
+// Solid-background marks need their internal lettering preserved in watermarks.
+const WIDE_COMPANY_LOGOS = new Set(["BRK-B", "JPM", "V", "ASML", "JNJ", "INTC", "UNH", "DELL", "ARM", "PANW", "SNDK", "BHP", "IBM", "LIN", "CRWD", "MRVL", "TTE", "STX", "WDC", "WELL", "UBS", "SMFG"]);
+const SOLID_LOGO_BACKGROUNDS = new Set(["SPCX", "HD", "WFC", "KLAC", "AXP", "TMUS", "SCHW", "ADI", "RIO", "GE", "SAP", "TD", "UNP"]);
+
 const COMPANY_REFRESH_API_CANDIDATES = [
   "/api/jobs/company-refresh",
   "http://127.0.0.1:9040/api/jobs/company-refresh",
@@ -171,8 +174,10 @@ const elements = {
   dataModeChip: document.getElementById("data-mode-chip"),
   updatedChip: document.getElementById("updated-chip"),
   hotRefreshBtn: document.getElementById("hot-refresh-btn"),
+  tabButtons: [...document.querySelectorAll(".tab")],
   viewPanels: [...document.querySelectorAll(".view-panel")],
 
+  snapshotDate: document.getElementById("snapshot-date"),
   overviewGroupFilter: document.getElementById("overview-group-filter"),
   overviewSortSelect: document.getElementById("overview-sort-select"),
   overviewSearch: document.getElementById("overview-search"),
@@ -497,6 +502,10 @@ function getDefaultCompareSelection() {
   return picked.length ? picked : state.metaRows.slice(0, 4).map((item) => item.id);
 }
 
+function snapshotToneVars(percentile) {
+  return `--card-pin:${percentileColor(percentile)};`;
+}
+
 function computeLatestPeStats(points) {
   if (!Array.isArray(points) || !points.length) {
     return {
@@ -756,7 +765,7 @@ async function ensureIndexSeriesLoaded(indexId) {
     if (!payload) return indexData;
 
     const target = getDatasetIndex(indexId);
-    if (target !== indexData) return null;
+    if (!target) return null;
 
     target.latestEarnings = payload.latestEarnings;
     target.annualFinancials = payload.annualFinancials;
@@ -775,7 +784,7 @@ async function ensureIndexSeriesLoaded(indexId) {
     }
     return target;
   })().finally(() => {
-    if (state.caches.seriesPromises.get(indexId) === pending) state.caches.seriesPromises.delete(indexId);
+    state.caches.seriesPromises.delete(indexId);
   });
 
   state.caches.seriesPromises.set(indexId, pending);
@@ -784,7 +793,7 @@ async function ensureIndexSeriesLoaded(indexId) {
 
 function setUpdatedChipText(generatedAt = "") {
   if (!elements.updatedChip) return;
-  elements.updatedChip.textContent = `${String(generatedAt || "").slice(0, 16).replace("T", " ") || "--"} UTC`;
+  elements.updatedChip.textContent = `${String(generatedAt || "").slice(0, 19).replace("T", " ") || "--"}`;
 }
 
 function symbolByIndexId(indexId) {
@@ -1001,10 +1010,21 @@ function previousValuation(observation, date, value) {
 function buildSnapshotRows() {
   state.snapshotRows = state.dataset.indices.map((indexData) => {
     const points = Array.isArray(indexData.points) ? indexData.points : [];
-    const latestRaw = points.at(-1) || {};
-    const latestPe = points.length && toFiniteNumber(latestRaw.pe_ttm) !== null &&
-      toFiniteNumber(indexData.percentile_10y) === null
-      ? computeLatestPeStats(points) : indexData;
+    const hasSnapshotStats =
+      Number.isFinite(toFiniteNumber(indexData.percentile_10y)) &&
+      Number.isFinite(toFiniteNumber(indexData.percentile_full)) &&
+      Number.isFinite(toFiniteNumber(indexData.pe_ttm_change_1y));
+    const latestRaw = points[points.length - 1] || {};
+    const latestPe = hasSnapshotStats
+      ? {
+          percentile_5y: clamp(Number(indexData.percentile_5y), 0, 1),
+          percentile_10y: clamp(Number(indexData.percentile_10y), 0, 1),
+          percentile_full: clamp(Number(indexData.percentile_full), 0, 1),
+          z_score_3y: Number(indexData.z_score_3y || 0),
+          pe_ttm_change_1y: Number(indexData.pe_ttm_change_1y || 0),
+          regime: regimeFromPercentile(clamp(Number(indexData.percentile_10y), 0, 1)),
+        }
+      : computeLatestPeStats(toFiniteNumber(latestRaw.pe_ttm) === null ? [] : points);
     const date = String(indexData.date || latestRaw.date || indexData.endDate || "");
     const pe = toFiniteNumber(indexData.pe_ttm) ?? toFiniteNumber(latestRaw.pe_ttm);
     const pb = toFiniteNumber(indexData.pb) ?? toFiniteNumber(latestRaw.pb);
@@ -1060,11 +1080,13 @@ function getOverviewFilteredRows() {
       case "percentile_asc":
         return (snapshotPercentile(a) ?? Infinity) - (snapshotPercentile(b) ?? Infinity);
       case "pe_desc":
+        return b.pe_ttm - a.pe_ttm;
       case "pe_asc":
-        return numericSort(a.pe_ttm, b.pe_ttm, state.overview.sort === "pe_asc");
+        return a.pe_ttm - b.pe_ttm;
       case "pb_desc":
+        return b.pb - a.pb;
       case "pb_asc":
-        return numericSort(a.pb, b.pb, state.overview.sort === "pb_asc");
+        return a.pb - b.pb;
       case "peg_asc":
         return Number(a.peg ?? Number.POSITIVE_INFINITY) - Number(b.peg ?? Number.POSITIVE_INFINITY);
       case "name":
@@ -1084,6 +1106,8 @@ function openDetailIndex(indexId) {
   syncDetailSelectors();
   switchView("detail");
   document.querySelector('#detail-switcher summary').focus({ preventScroll: true });
+  document.getElementById("view-detail").scrollIntoView({ block: "start" });
+  renderDetail();
 }
 
 function companyTypeLabel(symbol) {
@@ -1091,13 +1115,83 @@ function companyTypeLabel(symbol) {
   return ADR_SYMBOLS.has(normalized) ? "ADR" : "美股公司";
 }
 
-function toggleWatch(indexId) {
-  const selected = state.watchlist.includes(indexId);
-  state.watchlist = selected ? state.watchlist.filter(id => id !== indexId) : [...state.watchlist, indexId];
-  localStorage.setItem(STORAGE_KEYS.watchlist, JSON.stringify(state.watchlist));
-  buildCompareIndexList();
-  renderSettings();
-  showToast(selected ? "已移出自选" : "已加入自选");
+function renderSnapshotGrid(rows) {
+  const latestDate = state.snapshotRows.reduce((latest, row) => row.date > latest ? row.date : latest, "");
+  elements.snapshotDate.textContent = latestDate ? `更新到 ${latestDate}` : "--";
+  const logoVersion = encodeURIComponent(String(state.dataset?.generatedAt || "latest"));
+
+  elements.snapshotGrid.innerHTML = rows
+    .map((row) => {
+      const hasPe = toFiniteNumber(row.pe_ttm) !== null;
+      const percentile = snapshotPercentile(row);
+      const hasPercentile = percentile !== null;
+      const rawPct = hasPercentile ? clamp(percentile * 100, 0, 100) : 50;
+      const pinLeft = rawPct;
+      const peChangeTone = row.pe_ttm_change_1y >= 0 ? "up" : "down";
+      const asOf = (date) => /^\d{4}-\d{2}-\d{2}$/.test(date || "") && date < latestDate
+        ? `<span class="metric-as-of">截至 ${date}</span>` : "";
+      const toneVars = snapshotToneVars(percentile);
+      const nameLength = String(row.displayName || "").length;
+      const nameClass = nameLength >= 28 ? "name name--tight" : nameLength >= 20 ? "name name--compact" : "name";
+      const logoUrl = `${getCompanyLogoUrl(row.symbol)}?v=${logoVersion}`;
+      return `
+      <article class="snapshot-card" data-index-id="${row.indexId}" style="${toneVars}">
+        <div class="card-logo-watermark ${SOLID_LOGO_BACKGROUNDS.has(row.symbol) ? "card-logo-watermark--solid" : ""} ${WIDE_COMPANY_LOGOS.has(row.symbol) ? "card-logo-watermark--wide" : ""}" aria-hidden="true">
+          <img src="${logoUrl}" alt="" width="92" height="92" loading="lazy" decoding="async" onerror="this.onerror=null;this.hidden=true;this.parentElement.classList.add('card-logo-watermark--ticker')" />
+          <span class="watermark-fallback">${row.symbol}</span>
+        </div>
+        <div class="name-row">
+          <img class="company-logo" src="${logoUrl}" alt="" width="36" height="36" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${COMPANY_LOGO_FALLBACK_URL}'" />
+          <div class="card-identity">
+            <button type="button" class="${nameClass} card-detail-link" data-card-action="detail" aria-label="查看 ${row.displayName} 估值详情" title="${row.displayName}">${row.displayName}</button>
+            <div class="symbol">${row.symbol} · ${companyTypeLabel(row.symbol)}</div>
+          </div>
+          ${snapshotBadge(row, "PE 暂无数据")}
+        </div>
+        <div class="primary-metric"><span>PE <span class="metric-period">TTM</span>${asOf(row.peDate)}</span><strong>${hasPe ? `${fmt(row.pe_ttm, 2)}<small>×</small>` : "暂无数据"}</strong></div>
+        <div class="secondary-metrics">
+          <div><span>PE · FWD</span><strong>${fmt(row.pe_forward, 2)}</strong></div>
+          <div><span>PB</span><strong>${fmt(row.pb, 2)}</strong>${asOf(row.pbDate)}</div>
+          <div><span>PEG</span><strong>${fmt(row.peg, 2)}</strong></div>
+        </div>
+        <div class="line"><span>1Y PE变化</span><strong class="${peChangeTone}">${hasPe && row.pe_ttm_change_1y !== null ? fmtSigned(row.pe_ttm_change_1y * 100, 1, true) : "--"}</strong></div>
+        <div class="line"><span>PE 分位 · 近十年</span><strong style="color:${percentileColor(percentile)}">${hasPercentile ? fmtPct(percentile, 1) : "--"}</strong></div>
+        <div class="percent-track-mini ${hasPercentile ? "" : "is-unavailable"}">${hasPercentile ? `<span class="pin" style="left:${pinLeft.toFixed(2)}%"></span>` : ""}</div>
+        <div class="card-market-cap"><span>市值 <small>USD</small></span><strong title="以美元计价；T = 万亿，B = 十亿，M = 百万">${fmtMarketCap(row.marketCap)}</strong></div>
+        <div class="card-actions">
+          <button type="button" class="card-action" data-card-action="watch" aria-pressed="${state.watchlist.includes(row.indexId)}" aria-label="${state.watchlist.includes(row.indexId) ? '移出自选' : '加入自选'} ${row.displayName}"><span aria-hidden="true">${state.watchlist.includes(row.indexId) ? '★' : '☆'}</span> ${state.watchlist.includes(row.indexId) ? '已自选' : '自选'}</button>
+          <button type="button" class="card-action" data-card-action="compare" aria-pressed="${state.compare.indexIds.includes(row.indexId)}" aria-label="${state.compare.indexIds.includes(row.indexId) ? '移出对比' : '加入对比'} ${row.displayName}"><span aria-hidden="true">${state.compare.indexIds.includes(row.indexId) ? '✓' : '+'}</span> ${state.compare.indexIds.includes(row.indexId) ? '已选对比' : '加入对比'}</button>
+        </div>
+      </article>`;
+    })
+    .join("") || '<div class="empty-state" role="status"><strong>没有找到匹配结果</strong><p>试试其他名称或代码，或调整当前筛选范围。</p></div>';
+
+  for (const card of elements.snapshotGrid.querySelectorAll(".snapshot-card")) {
+    card.addEventListener("click", (event) => {
+      const actionButton = event.target.closest("[data-card-action]");
+      const action = actionButton?.dataset.cardAction || "detail";
+      const indexId = card.dataset.indexId;
+      if (action === "detail") {
+        openDetailIndex(indexId);
+        return;
+      }
+      if (action === "watch") {
+        const wasSelected = state.watchlist.includes(indexId);
+        state.watchlist = wasSelected ? state.watchlist.filter((id) => id !== indexId) : [...state.watchlist, indexId];
+        localStorage.setItem(STORAGE_KEYS.watchlist, JSON.stringify(state.watchlist));
+        buildCompareIndexList();
+        renderSettings();
+        showToast(wasSelected ? "已移出自选" : "已加入自选");
+      } else if (action === "compare") {
+        toggleCompareSelection(indexId, !state.compare.indexIds.includes(indexId));
+      }
+      renderOverview();
+      // Re-rendering cards should not lose the keyboard user's place.
+      const replacement = [...elements.snapshotGrid.querySelectorAll(".snapshot-card")]
+        .find((item) => item.dataset.indexId === indexId);
+      (replacement?.querySelector(`[data-card-action="${action}"]`) || document.querySelector('.filter-chip[aria-pressed="true"]'))?.focus({ preventScroll: true });
+    });
+  }
 }
 
 function updateOverviewFooter(totalRows, shownRows, isSearching) {
@@ -1283,14 +1377,15 @@ function bindDetailZoomSync() {
 
 function renderOverview() {
   syncOverviewControls();
-  const rows = dashboard.filterRows(getOverviewFilteredRows());
+  const rows = getOverviewFilteredRows();
   const resultCount = document.getElementById("result-count");
   if (resultCount) resultCount.textContent = `${rows.length}`;
   const isSearching = state.overview.search.trim().length > 0;
   const shownRows = isSearching
     ? rows
     : rows.slice(0, Math.max(20, Math.min(state.overview.visibleCount, rows.length)));
-  dashboard.render(shownRows);
+  elements.snapshotGrid.classList.toggle("is-searching", isSearching);
+  renderSnapshotGrid(shownRows);
   updateOverviewFooter(rows.length, shownRows.length, isSearching);
 }
 
@@ -2288,8 +2383,6 @@ async function renderCompareCharts() {
   document.getElementById("compare-context").textContent = "等待对比数据";
   document.getElementById("compare-basis").textContent = "暂无数据";
   elements.compareChart.removeAttribute("data-empty");
-  charts.compare?.clear();
-  elements.compareSummary.replaceChildren();
   const renderToken = ++state.runtime.compareRenderToken;
   const selectedIds = [...state.compare.indexIds];
   elements.compareTableBody.innerHTML = '<tr><td colspan="4" class="hint">正在加载对比数据...</td></tr>';
@@ -2579,6 +2672,7 @@ function saveSettings() {
 
   buildCompareIndexList();
   renderOverview();
+  renderCompareCharts();
   renderSettings();
 
   showToast("偏好已保存");
@@ -2606,6 +2700,7 @@ function resetSettings() {
 
   buildCompareIndexList();
   renderOverview();
+  renderCompareCharts();
   renderSettings();
 
   showToast("已恢复默认设置");
@@ -2624,6 +2719,45 @@ function showToast(message) {
   toastTimer = setTimeout(() => {
     elements.toast.classList.remove("show");
   }, 1800);
+}
+
+function switchView(view) {
+  for (const button of elements.tabButtons) {
+    button.classList.toggle("is-active", button.dataset.view === view);
+    button.setAttribute("aria-pressed", String(button.dataset.view === view));
+  }
+
+  for (const panel of elements.viewPanels) {
+    panel.classList.toggle("is-active", panel.id === `view-${view}`);
+  }
+
+  if (view === "overview") {
+    renderOverview();
+  }
+  if (view === "detail") {
+    renderDetail();
+  }
+  if (view === "compare") {
+    renderCompareCharts();
+  }
+  if (view === "settings") {
+    renderSettings();
+  }
+
+  const resizeActiveCharts = () => {
+    if (view === "detail") {
+      charts.detail?.resize();
+      charts.detailPercentile?.resize();
+      return;
+    }
+    if (view === "compare") {
+      charts.compare?.resize();
+    }
+  };
+
+  requestAnimationFrame(resizeActiveCharts);
+  setTimeout(resizeActiveCharts, 80);
+  setTimeout(resizeActiveCharts, 260);
 }
 
 function getActiveView() {
@@ -2676,15 +2810,13 @@ function syncOverviewControls() {
   }
   const compareOpen = document.getElementById("overview-compare-open");
   if (compareOpen) {
-    document.getElementById("selection-count").textContent = state.compare.indexIds.length;
-    compareOpen.setAttribute("aria-label", `对比已选（${state.compare.indexIds.length}/8）`);
+    compareOpen.textContent = `对比已选（${state.compare.indexIds.length}/8）`;
     compareOpen.disabled = state.compare.indexIds.length === 0;
   }
 }
 
 function clearOverviewFilters() {
   state.overview.group = "all";
-  state.overview.band = "";
   state.overview.search = "";
   state.overview.sort = "market_cap_desc";
   state.overview.visibleCount = 20;
@@ -2696,12 +2828,6 @@ function clearOverviewFilters() {
 }
 
 function bindEvents() {
-  switchView = initViewNavigation({ state, renderOverview, renderDetail, renderCompareCharts, renderSettings });
-  dashboard = initDashboard({
-    state, renderOverview, clearOverviewFilters, toggleWatch, toggleCompareSelection, fmtPct,
-    ensureEchartsLoaded, ensureIndexSeriesLoaded, openDetailIndex,
-    logoUrl: getCompanyLogoUrl, typeLabel: row => companyTypeLabel(row.symbol), fmtMarketCap,
-  });
   analysisUI = initAnalysisUI({ state, charts, compareColor, renderCompareCharts, toggleCompareSelection, setCompareDateRange, logoUrl: getCompanyLogoUrl });
   document.querySelectorAll(".filter-chip").forEach((button) => {
     button.addEventListener("click", () => {
@@ -2716,10 +2842,17 @@ function bindEvents() {
   document.getElementById("overview-compare-open")?.addEventListener("click", () => {
     buildCompareIndexList();
     switchView("compare");
-    document.getElementById("compare-picker-toggle").focus({ preventScroll: true });
+    elements.compareMetric.focus({ preventScroll: true });
+    document.getElementById("view-compare").scrollIntoView({ block: "start" });
   });
   elements.hotRefreshBtn?.addEventListener("click", () => {
     void hotRefreshData();
+  });
+
+  elements.tabButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      switchView(button.dataset.view);
+    });
   });
 
   elements.overviewGroupFilter.addEventListener("change", (event) => {
@@ -2946,9 +3079,7 @@ async function bootstrap() {
     if (elements.updatedChip) {
       elements.updatedChip.textContent = "数据暂时无法加载";
     }
-    document.querySelector(".overview-visuals").hidden = true;
-    elements.snapshotGrid.innerHTML = '<div class="empty-state" role="alert"><strong>暂时无法加载估值数据</strong><p>请检查网络连接后刷新页面重试。</p><button class="btn ghost">重试</button></div>';
-    elements.snapshotGrid.querySelector("button").onclick = () => location.reload();
+    elements.snapshotGrid.innerHTML = '<div class="empty-state" role="alert"><strong>暂时无法加载估值数据</strong><p>请检查网络连接后刷新页面重试。</p></div>';
   }
 }
 
