@@ -531,6 +531,11 @@
         "date": "2026-12-14",
         "close": 96,
         "source": "https://query1.finance.yahoo.com/v8/finance/chart/IGV?period1=1796947200&period2=1797292800&interval=1d&events=splits"
+      },
+      {
+        "date": "2026-12-15",
+        "close": 96.6,
+        "source": "https://api.nasdaq.com/api/quote/IGV/historical?assetclass=etf&fromdate=2026-12-14&todate=2026-12-15&limit=5000"
       }
     ],
     "IJH": [
@@ -1063,6 +1068,11 @@
         "date": "2026-12-14",
         "close": 70.1500015258789,
         "source": "https://query1.finance.yahoo.com/v8/finance/chart/IJH?period1=1796947200&period2=1797292800&interval=1d&events=splits"
+      },
+      {
+        "date": "2026-12-15",
+        "close": 68.8,
+        "source": "https://api.nasdaq.com/api/quote/IJH/historical?assetclass=etf&fromdate=2026-12-14&todate=2026-12-15&limit=5000"
       }
     ],
     "SMH": [
@@ -1595,6 +1605,11 @@
         "date": "2026-12-14",
         "close": 414.8800048828125,
         "source": "https://query1.finance.yahoo.com/v8/finance/chart/SMH?period1=1796947200&period2=1797292800&interval=1d&events=splits"
+      },
+      {
+        "date": "2026-12-15",
+        "close": 409.58,
+        "source": "https://api.nasdaq.com/api/quote/SMH/historical?assetclass=etf&fromdate=2026-12-14&todate=2026-12-15&limit=5000"
       }
     ],
     "DRAM": [
@@ -2127,6 +2142,11 @@
         "date": "2026-12-14",
         "close": 39.38999938964844,
         "source": "https://query1.finance.yahoo.com/v8/finance/chart/DRAM?period1=1796947200&period2=1797292800&interval=1d&events=splits"
+      },
+      {
+        "date": "2026-12-15",
+        "close": 38.5,
+        "source": "https://api.nasdaq.com/api/quote/DRAM/historical?assetclass=etf&fromdate=2026-12-14&todate=2026-12-15&limit=5000"
       }
     ],
     "SOXX": [
@@ -3248,6 +3268,34 @@
             }
           ]
         }
+      },
+      {
+        "date": "2026-12-15",
+        "close": 385.20000000000005,
+        "source": "https://api.nasdaq.com/api/quote/SOXX/historical?assetclass=etf&fromdate=2026-12-14&todate=2026-12-15&limit=5000",
+        "splitEvents": [
+          {
+            "symbol": "SOXX",
+            "date": "2026-11-05",
+            "ratio": 3,
+            "source": "https://www.sec.gov/Archives/edgar/data/1100663/000119312526430480/d156277d497.htm"
+          }
+        ],
+        "basisAdjustment": {
+          "originalClose": 128.4,
+          "multiplier": 3,
+          "referenceDate": "2026-12-14",
+          "splitDate": "2026-11-05",
+          "source": "https://www.sec.gov/Archives/edgar/data/1100663/000119312526430480/d156277d497.htm",
+          "splitEvents": [
+            {
+              "symbol": "SOXX",
+              "date": "2026-11-05",
+              "ratio": 3,
+              "source": "https://www.sec.gov/Archives/edgar/data/1100663/000119312526430480/d156277d497.htm"
+            }
+          ]
+        }
       }
     ],
     "VTI": [
@@ -3780,6 +3828,11 @@
         "date": "2026-12-14",
         "close": 344.54998779296875,
         "source": "https://query1.finance.yahoo.com/v8/finance/chart/VTI?period1=1796947200&period2=1797292800&interval=1d&events=splits"
+      },
+      {
+        "date": "2026-12-15",
+        "close": 340.26,
+        "source": "https://api.nasdaq.com/api/quote/VTI/historical?assetclass=etf&fromdate=2026-12-14&todate=2026-12-15&limit=5000"
       }
     ],
     "XLE": [
@@ -4622,6 +4675,11 @@
         "date": "2026-12-14",
         "close": 58.279998779296875,
         "source": "https://query1.finance.yahoo.com/v8/finance/chart/XLE?period1=1796947200&period2=1797292800&interval=1d&events=splits"
+      },
+      {
+        "date": "2026-12-15",
+        "close": 56.96,
+        "source": "https://api.nasdaq.com/api/quote/XLE/historical?assetclass=etf&fromdate=2026-12-14&todate=2026-12-15&limit=5000"
       }
     ],
     "XLRE": [
@@ -5464,6 +5522,11 @@
         "date": "2026-12-14",
         "close": 43.540000915527344,
         "source": "https://query1.finance.yahoo.com/v8/finance/chart/XLRE?period1=1796947200&period2=1797292800&interval=1d&events=splits"
+      },
+      {
+        "date": "2026-12-15",
+        "close": 43.51,
+        "source": "https://api.nasdaq.com/api/quote/XLRE/historical?assetclass=etf&fromdate=2026-12-14&todate=2026-12-15&limit=5000"
       }
     ],
     "XLF": [
@@ -6306,6 +6369,11 @@
         "date": "2026-12-14",
         "close": 53.65999984741211,
         "source": "https://query1.finance.yahoo.com/v8/finance/chart/XLF?period1=1796947200&period2=1797292800&interval=1d&events=splits"
+      },
+      {
+        "date": "2026-12-15",
+        "close": 52.81,
+        "source": "https://api.nasdaq.com/api/quote/XLF/historical?assetclass=etf&fromdate=2026-12-14&todate=2026-12-15&limit=5000"
       }
     ],
     "XLY": [
@@ -7148,6 +7216,11 @@
         "date": "2026-12-14",
         "close": 115.43000030517578,
         "source": "https://query1.finance.yahoo.com/v8/finance/chart/XLY?period1=1796947200&period2=1797292800&interval=1d&events=splits"
+      },
+      {
+        "date": "2026-12-15",
+        "close": 113.66,
+        "source": "https://api.nasdaq.com/api/quote/XLY/historical?assetclass=etf&fromdate=2026-12-14&todate=2026-12-15&limit=5000"
       }
     ],
     "XLB": [
@@ -7990,6 +8063,11 @@
         "date": "2026-12-14",
         "close": 49.099998474121094,
         "source": "https://query1.finance.yahoo.com/v8/finance/chart/XLB?period1=1796947200&period2=1797292800&interval=1d&events=splits"
+      },
+      {
+        "date": "2026-12-15",
+        "close": 48,
+        "source": "https://api.nasdaq.com/api/quote/XLB/historical?assetclass=etf&fromdate=2026-12-14&todate=2026-12-15&limit=5000"
       }
     ],
     "XLK": [
@@ -8832,6 +8910,11 @@
         "date": "2026-12-14",
         "close": 153.19000244140625,
         "source": "https://query1.finance.yahoo.com/v8/finance/chart/XLK?period1=1796947200&period2=1797292800&interval=1d&events=splits"
+      },
+      {
+        "date": "2026-12-15",
+        "close": 152,
+        "source": "https://api.nasdaq.com/api/quote/XLK/historical?assetclass=etf&fromdate=2026-12-14&todate=2026-12-15&limit=5000"
       }
     ],
     "XLU": [
@@ -9674,6 +9757,11 @@
         "date": "2026-12-14",
         "close": 42.150001525878906,
         "source": "https://query1.finance.yahoo.com/v8/finance/chart/XLU?period1=1796947200&period2=1797292800&interval=1d&events=splits"
+      },
+      {
+        "date": "2026-12-15",
+        "close": 41.89,
+        "source": "https://api.nasdaq.com/api/quote/XLU/historical?assetclass=etf&fromdate=2026-12-14&todate=2026-12-15&limit=5000"
       }
     ],
     "XLI": [
@@ -10516,6 +10604,11 @@
         "date": "2026-12-14",
         "close": 162.14999389648438,
         "source": "https://query1.finance.yahoo.com/v8/finance/chart/XLI?period1=1796947200&period2=1797292800&interval=1d&events=splits"
+      },
+      {
+        "date": "2026-12-15",
+        "close": 159.19,
+        "source": "https://api.nasdaq.com/api/quote/XLI/historical?assetclass=etf&fromdate=2026-12-14&todate=2026-12-15&limit=5000"
       }
     ],
     "XLC": [
@@ -11358,6 +11451,11 @@
         "date": "2026-12-14",
         "close": 108.8499984741211,
         "source": "https://query1.finance.yahoo.com/v8/finance/chart/XLC?period1=1796947200&period2=1797292800&interval=1d&events=splits"
+      },
+      {
+        "date": "2026-12-15",
+        "close": 108.01,
+        "source": "https://api.nasdaq.com/api/quote/XLC/historical?assetclass=etf&fromdate=2026-12-14&todate=2026-12-15&limit=5000"
       }
     ],
     "XLV": [
@@ -12200,6 +12298,11 @@
         "date": "2026-12-14",
         "close": 178.39999389648438,
         "source": "https://query1.finance.yahoo.com/v8/finance/chart/XLV?period1=1796947200&period2=1797292800&interval=1d&events=splits"
+      },
+      {
+        "date": "2026-12-15",
+        "close": 175.89,
+        "source": "https://api.nasdaq.com/api/quote/XLV/historical?assetclass=etf&fromdate=2026-12-14&todate=2026-12-15&limit=5000"
       }
     ],
     "XLP": [
@@ -13042,6 +13145,11 @@
         "date": "2026-12-14",
         "close": 89.05000305175781,
         "source": "https://query1.finance.yahoo.com/v8/finance/chart/XLP?period1=1796947200&period2=1797292800&interval=1d&events=splits"
+      },
+      {
+        "date": "2026-12-15",
+        "close": 87.9,
+        "source": "https://api.nasdaq.com/api/quote/XLP/historical?assetclass=etf&fromdate=2026-12-14&todate=2026-12-15&limit=5000"
       }
     ],
     "DIA": [
@@ -13224,6 +13332,11 @@
         "date": "2026-12-14",
         "close": 485.30999755859375,
         "source": "https://query1.finance.yahoo.com/v8/finance/chart/DIA?period1=1796947200&period2=1797292800&interval=1d&events=splits"
+      },
+      {
+        "date": "2026-12-15",
+        "close": 477.56,
+        "source": "https://api.nasdaq.com/api/quote/DIA/historical?assetclass=etf&fromdate=2026-12-14&todate=2026-12-15&limit=5000"
       }
     ],
     "IWM": [
@@ -13756,6 +13869,11 @@
         "date": "2026-12-14",
         "close": 260.9200134277344,
         "source": "https://query1.finance.yahoo.com/v8/finance/chart/IWM?period1=1796947200&period2=1797292800&interval=1d&events=splits"
+      },
+      {
+        "date": "2026-12-15",
+        "close": 256.57,
+        "source": "https://api.nasdaq.com/api/quote/IWM/historical?assetclass=etf&fromdate=2026-12-14&todate=2026-12-15&limit=5000"
       }
     ]
   }
