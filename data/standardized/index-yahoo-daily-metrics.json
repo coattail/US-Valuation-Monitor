@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T15:50:19.130Z",
+  "generatedAt": "2026-12-18T23:37:12.893Z",
   "symbols": {
     "DIA": [
       {
@@ -1473,6 +1473,14 @@
           "pe_forward": "wsj-latest",
           "pb": "ssga-official-latest"
         }
+      },
+      {
+        "date": "2026-12-18",
+        "pe_ttm": 19.13,
+        "pe_forward": 18.15,
+        "pb": null,
+        "source": "wsj-latest",
+        "capturedAt": "2026-12-18T23:37:05.569Z"
       }
     ],
     "DRAM": [
@@ -3132,6 +3140,14 @@
         "pb": 6.74,
         "source": "ishares-official-latest",
         "capturedAt": "2026-12-18T15:49:52.942Z"
+      },
+      {
+        "date": "2026-12-17",
+        "source": "ishares-official-latest",
+        "capturedAt": "2026-12-18T23:37:06.363Z",
+        "pe_ttm": 37.62,
+        "pe_forward": null,
+        "pb": 6.65
       }
     ],
     "IJH": [
@@ -4245,6 +4261,14 @@
         "pb": 2.5,
         "source": "ishares-official-latest",
         "capturedAt": "2026-12-18T15:48:22.035Z"
+      },
+      {
+        "date": "2026-12-17",
+        "source": "ishares-official-latest",
+        "capturedAt": "2026-12-18T23:37:06.363Z",
+        "pe_ttm": 20.55,
+        "pe_forward": null,
+        "pb": 2.51
       }
     ],
     "IWM": [
@@ -5341,6 +5365,22 @@
         "pb": 1.88,
         "source": "ishares-official-latest",
         "capturedAt": "2026-12-18T15:48:07.384Z"
+      },
+      {
+        "date": "2026-12-17",
+        "pe_ttm": null,
+        "pe_forward": null,
+        "pb": 1.88,
+        "source": "ishares-official-latest",
+        "capturedAt": "2026-12-18T23:37:06.363Z"
+      },
+      {
+        "date": "2026-12-18",
+        "pe_ttm": 19.89,
+        "pe_forward": 26.74,
+        "pb": null,
+        "source": "wsj-latest",
+        "capturedAt": "2026-12-18T23:37:05.569Z"
       }
     ],
     "QQQ": [
@@ -5631,6 +5671,14 @@
         "pb": null,
         "source": "wsj-latest",
         "capturedAt": "2026-12-18T15:47:51.522Z"
+      },
+      {
+        "date": "2026-12-18",
+        "pe_ttm": 28.87,
+        "pe_forward": 17.82,
+        "pb": null,
+        "source": "wsj-latest",
+        "capturedAt": "2026-12-18T23:37:05.569Z"
       }
     ],
     "SMH": [
@@ -7290,6 +7338,14 @@
         "pb": 7.3,
         "source": "ishares-official-latest",
         "capturedAt": "2026-12-18T15:49:54.712Z"
+      },
+      {
+        "date": "2026-12-17",
+        "source": "ishares-official-latest",
+        "capturedAt": "2026-12-18T23:37:06.363Z",
+        "pe_ttm": 32.14,
+        "pe_forward": null,
+        "pb": 7.75
       }
     ],
     "SPY": [
@@ -7580,6 +7636,14 @@
         "pb": null,
         "source": "wsj-latest",
         "capturedAt": "2026-12-18T15:47:20.904Z"
+      },
+      {
+        "date": "2026-12-18",
+        "pe_ttm": 20.37,
+        "pe_forward": 16.98,
+        "pb": null,
+        "source": "wsj-latest",
+        "capturedAt": "2026-12-18T23:37:05.569Z"
       }
     ],
     "VTI": [
@@ -8669,6 +8733,14 @@
         "pb": 4.51,
         "source": "ishares-official-latest",
         "capturedAt": "2026-12-18T15:48:32.160Z"
+      },
+      {
+        "date": "2026-12-17",
+        "source": "ishares-official-latest",
+        "capturedAt": "2026-12-18T23:37:06.363Z",
+        "pe_ttm": 25.14,
+        "pe_forward": null,
+        "pb": 4.57
       }
     ],
     "XLB": [
