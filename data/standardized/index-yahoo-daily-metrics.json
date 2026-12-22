@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T02:05:04.663Z",
+  "generatedAt": "2026-12-22T03:21:05.706Z",
   "symbols": {
     "DIA": [
       {
@@ -1476,16 +1476,24 @@
       },
       {
         "date": "2026-12-18",
-        "source": "ssga-official-latest",
-        "capturedAt": "2026-12-22T02:05:01.100Z",
         "pe_ttm": 19.13,
         "pe_forward": 18.15,
         "pb": 5.04,
+        "source": "ssga-official-latest",
+        "capturedAt": "2026-12-22T02:05:01.100Z",
         "metricSources": {
           "pe_ttm": "wsj-latest",
           "pe_forward": "wsj-latest",
           "pb": "ssga-official-latest"
         }
+      },
+      {
+        "date": "2026-12-21",
+        "pe_ttm": 19.22,
+        "pe_forward": 18.15,
+        "pb": null,
+        "source": "wsj-latest",
+        "capturedAt": "2026-12-22T03:20:39.002Z"
       }
     ],
     "DRAM": [
