@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-31T17:17:17.226Z",
-  "source": "free-live-proxy-v6+stockmarketperatio-pe-1+wsj-pe-4+curated-public-fpe-8+vendor-index-fpe-2+ndx-bloomberg-fpe-1+ndx-official-ttm-monthly-1+rut-index-close-1+history-fpe-3+sp500-pb-prefix-1+sp500-wsj-carry-1+sp500-yardeni-refinitiv-fpe-prefix-1+fallback10y+wsj-reconciled",
+  "generatedAt": "2027-01-01T02:44:59.019Z",
+  "source": "free-live-proxy-v6+stockmarketperatio-pe-1+wsj-pe-4+curated-public-fpe-8+vendor-index-fpe-2+ndx-bloomberg-fpe-1+ndx-official-ttm-monthly-1+rut-index-close-1+history-fpe-3+sp500-pb-prefix-1+sp500-wsj-carry-1+sp500-yardeni-refinitiv-fpe-prefix-1+fallback10y+wsj-reconciled+market-close-estimate",
   "indices": [
     {
       "id": "sp500",
@@ -85352,6 +85352,38 @@
             "priceSymbol": "^GSPC",
             "anchorSource": "wsj-latest"
           }
+        },
+        {
+          "date": "2026-12-31",
+          "pe_ttm": 20.81,
+          "pe_forward": 16.98,
+          "pb": 5.719512,
+          "us10y_yield": 0.035,
+          "recovery": {
+            "method": "observed-close-ratio-with-previous-published-fundamentals",
+            "anchorDate": "2026-12-30",
+            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=1798588800&period2=1798761600&interval=1d&events=splits",
+            "estimated": true,
+            "us10yYieldDate": "2026-12-30",
+            "us10yYieldSource": "previous-published-us10y-yield"
+          },
+          "pb_basis": {
+            "method": "index-price-to-book",
+            "bookValueDate": "2025-09-30",
+            "bookValue": 1270.32
+          },
+          "pe_ttm_observation": {
+            "source": "wsj-latest",
+            "date": "2026-12-31",
+            "value": 20.81,
+            "url": "https://www.wsj.com/market-data/stocks/peyields"
+          },
+          "pe_forward_observation": {
+            "source": "wsj-latest",
+            "date": "2026-12-31",
+            "value": 16.98,
+            "url": "https://www.wsj.com/market-data/stocks/peyields"
+          }
         }
       ]
     },
@@ -137806,6 +137838,33 @@
             "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/%5ENDX?period1=1775779200&period2=1798675200&interval=1d",
             "priceSymbol": "^NDX",
             "anchorSource": "wsj-latest"
+          }
+        },
+        {
+          "date": "2026-12-31",
+          "pe_ttm": 26.37,
+          "pe_forward": 18.35,
+          "pb": 7.160373,
+          "us10y_yield": 0.035,
+          "recovery": {
+            "method": "observed-close-ratio-with-previous-published-fundamentals",
+            "anchorDate": "2026-12-30",
+            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/QQQ?period1=1798588800&period2=1798761600&interval=1d&events=splits",
+            "estimated": true,
+            "us10yYieldDate": "2026-12-30",
+            "us10yYieldSource": "previous-published-us10y-yield"
+          },
+          "pe_ttm_observation": {
+            "source": "wsj-latest",
+            "date": "2026-12-31",
+            "value": 26.37,
+            "url": "https://www.wsj.com/market-data/stocks/peyields"
+          },
+          "pe_forward_observation": {
+            "source": "wsj-latest",
+            "date": "2026-12-31",
+            "value": 18.35,
+            "url": "https://www.wsj.com/market-data/stocks/peyields"
           }
         }
       ]
@@ -192090,6 +192149,33 @@
             "priceSymbol": "^DJI",
             "anchorSource": "wsj-latest"
           }
+        },
+        {
+          "date": "2026-12-31",
+          "pe_ttm": 19.11,
+          "pe_forward": 18.36,
+          "pb": 5.0338,
+          "us10y_yield": 0.035,
+          "recovery": {
+            "method": "observed-close-ratio-with-previous-published-fundamentals",
+            "anchorDate": "2026-12-30",
+            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/DIA?period1=1798588800&period2=1798761600&interval=1d&events=splits",
+            "estimated": true,
+            "us10yYieldDate": "2026-12-30",
+            "us10yYieldSource": "previous-published-us10y-yield"
+          },
+          "pe_ttm_observation": {
+            "source": "wsj-latest",
+            "date": "2026-12-31",
+            "value": 19.11,
+            "url": "https://www.wsj.com/market-data/stocks/peyields"
+          },
+          "pe_forward_observation": {
+            "source": "wsj-latest",
+            "date": "2026-12-31",
+            "value": 18.36,
+            "url": "https://www.wsj.com/market-data/stocks/peyields"
+          }
         }
       ]
     },
@@ -242040,6 +242126,33 @@
             "priceSymbol": "^RUT",
             "anchorSource": "wsj-latest"
           }
+        },
+        {
+          "date": "2026-12-31",
+          "pe_ttm": 22.65,
+          "pe_forward": 20.13,
+          "pb": 1.9214,
+          "us10y_yield": 0.035,
+          "recovery": {
+            "method": "observed-close-ratio-with-previous-published-fundamentals",
+            "anchorDate": "2026-12-30",
+            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/IWM?period1=1798588800&period2=1798761600&interval=1d&events=splits",
+            "estimated": true,
+            "us10yYieldDate": "2026-12-30",
+            "us10yYieldSource": "previous-published-us10y-yield"
+          },
+          "pe_ttm_observation": {
+            "source": "wsj-latest",
+            "date": "2026-12-31",
+            "value": 22.65,
+            "url": "https://www.wsj.com/market-data/stocks/peyields"
+          },
+          "pe_forward_observation": {
+            "source": "wsj-latest",
+            "date": "2026-12-31",
+            "value": 20.13,
+            "url": "https://www.wsj.com/market-data/stocks/peyields"
+          }
         }
       ]
     },
@@ -282034,6 +282147,41 @@
             "priceSymbol": "IJH",
             "anchorSource": "stockanalysis-latest"
           }
+        },
+        {
+          "date": "2026-12-31",
+          "pe_ttm": 21.1553,
+          "pe_forward": 14.1519,
+          "pb": 2.5688,
+          "us10y_yield": 0.035,
+          "recovery": {
+            "method": "observed-close-ratio-with-previous-published-fundamentals",
+            "anchorDate": "2026-12-30",
+            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/IJH?period1=1798588800&period2=1798761600&interval=1d&events=splits",
+            "estimated": true,
+            "us10yYieldDate": "2026-12-30",
+            "us10yYieldSource": "previous-published-us10y-yield"
+          },
+          "pe_ttm_estimate": {
+            "method": "dated-ttm-etf-price-carry",
+            "anchorDate": "2026-12-30",
+            "anchorPe": 21.33,
+            "anchorClose": 70.81999969482422,
+            "close": 70.23999786376953,
+            "anchorPriceSource": "https://query1.finance.yahoo.com/v8/finance/chart/IJH?period1=1798502400&period2=1798675200&interval=1d&events=splits",
+            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/IJH?period1=1798588800&period2=1798761600&interval=1d&events=splits"
+          },
+          "pe_forward_estimate": {
+            "method": "source-forward-price-carry",
+            "anchorDate": "2026-11-25",
+            "anchorPe": 14.44,
+            "anchorClose": 71.66999816894531,
+            "close": 70.23999786376953,
+            "anchorPriceSource": "https://query1.finance.yahoo.com/v8/finance/chart/IJH?period1=1795478400&period2=1795651200&interval=1d&events=splits",
+            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/IJH?period1=1798588800&period2=1798761600&interval=1d&events=splits",
+            "priceSymbol": "IJH",
+            "anchorSource": "stockanalysis-latest"
+          }
         }
       ]
     },
@@ -322021,6 +322169,41 @@
             "priceSymbol": "VTI",
             "anchorSource": "stockanalysis-latest"
           }
+        },
+        {
+          "date": "2026-12-31",
+          "pe_ttm": 26.3982,
+          "pe_forward": 16.9114,
+          "pb": 4.7979,
+          "us10y_yield": 0.035,
+          "recovery": {
+            "method": "observed-close-ratio-with-previous-published-fundamentals",
+            "anchorDate": "2026-12-30",
+            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/VTI?period1=1798588800&period2=1798761600&interval=1d&events=splits",
+            "estimated": true,
+            "us10yYieldDate": "2026-12-30",
+            "us10yYieldSource": "previous-published-us10y-yield"
+          },
+          "pe_ttm_estimate": {
+            "method": "dated-ttm-etf-price-carry",
+            "anchorDate": "2026-12-30",
+            "anchorPe": 26.63,
+            "anchorClose": 359.5199890136719,
+            "close": 356.3900146484375,
+            "anchorPriceSource": "https://query1.finance.yahoo.com/v8/finance/chart/VTI?period1=1798502400&period2=1798675200&interval=1d&events=splits",
+            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/VTI?period1=1798588800&period2=1798761600&interval=1d&events=splits"
+          },
+          "pe_forward_estimate": {
+            "method": "source-forward-price-carry",
+            "anchorDate": "2026-11-25",
+            "anchorPe": 16.76,
+            "anchorClose": 353.20001220703125,
+            "close": 356.3900146484375,
+            "anchorPriceSource": "https://query1.finance.yahoo.com/v8/finance/chart/VTI?period1=1795478400&period2=1795651200&interval=1d&events=splits",
+            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/VTI?period1=1798588800&period2=1798761600&interval=1d&events=splits",
+            "priceSymbol": "VTI",
+            "anchorSource": "stockanalysis-latest"
+          }
         }
       ]
     },
@@ -337715,6 +337898,41 @@
             "estimated": true,
             "us10yYieldDate": "2026-12-29",
             "us10yYieldSource": "previous-published-us10y-yield"
+          }
+        },
+        {
+          "date": "2026-12-31",
+          "pe_ttm": 16.1279,
+          "pe_forward": 14.8842,
+          "pb": 3.5022,
+          "us10y_yield": 0.035,
+          "recovery": {
+            "method": "observed-close-ratio-with-previous-published-fundamentals",
+            "anchorDate": "2026-12-30",
+            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLC?period1=1798588800&period2=1798761600&interval=1d&events=splits",
+            "estimated": true,
+            "us10yYieldDate": "2026-12-30",
+            "us10yYieldSource": "previous-published-us10y-yield"
+          },
+          "pe_ttm_estimate": {
+            "method": "dated-ttm-etf-price-carry",
+            "anchorDate": "2026-12-30",
+            "anchorPe": 16.21,
+            "anchorClose": 114.5,
+            "close": 113.91999816894531,
+            "anchorPriceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLC?period1=1798502400&period2=1798675200&interval=1d&events=splits",
+            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLC?period1=1798588800&period2=1798761600&interval=1d&events=splits"
+          },
+          "pe_forward_estimate": {
+            "method": "source-forward-price-carry",
+            "anchorDate": "2026-12-30",
+            "anchorPe": 14.96,
+            "anchorClose": 114.5,
+            "close": 113.91999816894531,
+            "anchorPriceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLC?period1=1798502400&period2=1798675200&interval=1d&events=splits",
+            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLC?period1=1798588800&period2=1798761600&interval=1d&events=splits",
+            "priceSymbol": "XLC",
+            "anchorSource": "ssga-official-latest"
           }
         }
       ]
@@ -376811,6 +377029,41 @@
             "us10yYieldDate": "2026-12-29",
             "us10yYieldSource": "previous-published-us10y-yield"
           }
+        },
+        {
+          "date": "2026-12-31",
+          "pe_ttm": 26.3185,
+          "pe_forward": 23.4494,
+          "pb": 5.639,
+          "us10y_yield": 0.035,
+          "recovery": {
+            "method": "observed-close-ratio-with-previous-published-fundamentals",
+            "anchorDate": "2026-12-30",
+            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLY?period1=1798588800&period2=1798761600&interval=1d&events=splits",
+            "estimated": true,
+            "us10yYieldDate": "2026-12-30",
+            "us10yYieldSource": "previous-published-us10y-yield"
+          },
+          "pe_ttm_estimate": {
+            "method": "dated-ttm-etf-price-carry",
+            "anchorDate": "2026-12-30",
+            "anchorPe": 26.51,
+            "anchorClose": 117.68000030517578,
+            "close": 116.83000183105469,
+            "anchorPriceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLY?period1=1798502400&period2=1798675200&interval=1d&events=splits",
+            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLY?period1=1798588800&period2=1798761600&interval=1d&events=splits"
+          },
+          "pe_forward_estimate": {
+            "method": "source-forward-price-carry",
+            "anchorDate": "2026-12-30",
+            "anchorPe": 23.62,
+            "anchorClose": 117.68000030517578,
+            "close": 116.83000183105469,
+            "anchorPriceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLY?period1=1798502400&period2=1798675200&interval=1d&events=splits",
+            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLY?period1=1798588800&period2=1798761600&interval=1d&events=splits",
+            "priceSymbol": "XLY",
+            "anchorSource": "ssga-official-latest"
+          }
         }
       ]
     },
@@ -415905,6 +416158,41 @@
             "estimated": true,
             "us10yYieldDate": "2026-12-29",
             "us10yYieldSource": "previous-published-us10y-yield"
+          }
+        },
+        {
+          "date": "2026-12-31",
+          "pe_ttm": 24.6782,
+          "pe_forward": 20.8378,
+          "pb": 4.9077,
+          "us10y_yield": 0.035,
+          "recovery": {
+            "method": "observed-close-ratio-with-previous-published-fundamentals",
+            "anchorDate": "2026-12-30",
+            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLP?period1=1798588800&period2=1798761600&interval=1d&events=splits",
+            "estimated": true,
+            "us10yYieldDate": "2026-12-30",
+            "us10yYieldSource": "previous-published-us10y-yield"
+          },
+          "pe_ttm_estimate": {
+            "method": "dated-ttm-etf-price-carry",
+            "anchorDate": "2026-12-30",
+            "anchorPe": 24.74,
+            "anchorClose": 88.0999984741211,
+            "close": 87.87999725341797,
+            "anchorPriceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLP?period1=1798502400&period2=1798675200&interval=1d&events=splits",
+            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLP?period1=1798588800&period2=1798761600&interval=1d&events=splits"
+          },
+          "pe_forward_estimate": {
+            "method": "source-forward-price-carry",
+            "anchorDate": "2026-12-30",
+            "anchorPe": 20.89,
+            "anchorClose": 88.0999984741211,
+            "close": 87.87999725341797,
+            "anchorPriceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLP?period1=1798502400&period2=1798675200&interval=1d&events=splits",
+            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLP?period1=1798588800&period2=1798761600&interval=1d&events=splits",
+            "priceSymbol": "XLP",
+            "anchorSource": "ssga-official-latest"
           }
         }
       ]
@@ -466193,6 +466481,41 @@
             "us10yYieldDate": "2026-12-29",
             "us10yYieldSource": "previous-published-us10y-yield"
           }
+        },
+        {
+          "date": "2026-12-31",
+          "pe_ttm": 13.9456,
+          "pe_forward": 11.1324,
+          "pb": 2.5128,
+          "us10y_yield": 0.035,
+          "recovery": {
+            "method": "observed-close-ratio-with-previous-published-fundamentals",
+            "anchorDate": "2026-12-30",
+            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLE?period1=1798588800&period2=1798761600&interval=1d&events=splits",
+            "estimated": true,
+            "us10yYieldDate": "2026-12-30",
+            "us10yYieldSource": "previous-published-us10y-yield"
+          },
+          "pe_ttm_estimate": {
+            "method": "dated-ttm-etf-price-carry",
+            "anchorDate": "2026-12-30",
+            "anchorPe": 13.93,
+            "anchorClose": 62.66999816894531,
+            "close": 62.7400016784668,
+            "anchorPriceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLE?period1=1798502400&period2=1798675200&interval=1d&events=splits",
+            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLE?period1=1798588800&period2=1798761600&interval=1d&events=splits"
+          },
+          "pe_forward_estimate": {
+            "method": "source-forward-price-carry",
+            "anchorDate": "2026-12-30",
+            "anchorPe": 11.12,
+            "anchorClose": 62.66999816894531,
+            "close": 62.7400016784668,
+            "anchorPriceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLE?period1=1798502400&period2=1798675200&interval=1d&events=splits",
+            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLE?period1=1798588800&period2=1798761600&interval=1d&events=splits",
+            "priceSymbol": "XLE",
+            "anchorSource": "ssga-official-latest"
+          }
         }
       ]
     },
@@ -505977,6 +506300,41 @@
             "us10yYieldDate": "2026-12-29",
             "us10yYieldSource": "previous-published-us10y-yield"
           }
+        },
+        {
+          "date": "2026-12-31",
+          "pe_ttm": 15.6192,
+          "pe_forward": 15.223,
+          "pb": 2.3572,
+          "us10y_yield": 0.035,
+          "recovery": {
+            "method": "observed-close-ratio-with-previous-published-fundamentals",
+            "anchorDate": "2026-12-30",
+            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLF?period1=1798588800&period2=1798761600&interval=1d&events=splits",
+            "estimated": true,
+            "us10yYieldDate": "2026-12-30",
+            "us10yYieldSource": "previous-published-us10y-yield"
+          },
+          "pe_ttm_estimate": {
+            "method": "dated-ttm-etf-price-carry",
+            "anchorDate": "2026-12-30",
+            "anchorPe": 15.77,
+            "anchorClose": 55.43000030517578,
+            "close": 54.900001525878906,
+            "anchorPriceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLF?period1=1798502400&period2=1798675200&interval=1d&events=splits",
+            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLF?period1=1798588800&period2=1798761600&interval=1d&events=splits"
+          },
+          "pe_forward_estimate": {
+            "method": "source-forward-price-carry",
+            "anchorDate": "2026-12-30",
+            "anchorPe": 15.37,
+            "anchorClose": 55.43000030517578,
+            "close": 54.900001525878906,
+            "anchorPriceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLF?period1=1798502400&period2=1798675200&interval=1d&events=splits",
+            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLF?period1=1798588800&period2=1798761600&interval=1d&events=splits",
+            "priceSymbol": "XLF",
+            "anchorSource": "ssga-official-latest"
+          }
         }
       ]
     },
@@ -545061,6 +545419,41 @@
             "us10yYieldDate": "2026-12-29",
             "us10yYieldSource": "previous-published-us10y-yield"
           }
+        },
+        {
+          "date": "2026-12-31",
+          "pe_ttm": 31.3386,
+          "pe_forward": 21.3365,
+          "pb": 4.9414,
+          "us10y_yield": 0.035,
+          "recovery": {
+            "method": "observed-close-ratio-with-previous-published-fundamentals",
+            "anchorDate": "2026-12-30",
+            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLV?period1=1798588800&period2=1798761600&interval=1d&events=splits",
+            "estimated": true,
+            "us10yYieldDate": "2026-12-30",
+            "us10yYieldSource": "previous-published-us10y-yield"
+          },
+          "pe_ttm_estimate": {
+            "method": "dated-ttm-etf-price-carry",
+            "anchorDate": "2026-12-30",
+            "anchorPe": 31.52,
+            "anchorClose": 180.6999969482422,
+            "close": 179.66000366210938,
+            "anchorPriceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLV?period1=1798502400&period2=1798675200&interval=1d&events=splits",
+            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLV?period1=1798588800&period2=1798761600&interval=1d&events=splits"
+          },
+          "pe_forward_estimate": {
+            "method": "source-forward-price-carry",
+            "anchorDate": "2026-12-30",
+            "anchorPe": 21.46,
+            "anchorClose": 180.6999969482422,
+            "close": 179.66000366210938,
+            "anchorPriceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLV?period1=1798502400&period2=1798675200&interval=1d&events=splits",
+            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLV?period1=1798588800&period2=1798761600&interval=1d&events=splits",
+            "priceSymbol": "XLV",
+            "anchorSource": "ssga-official-latest"
+          }
         }
       ]
     },
@@ -584144,6 +584537,41 @@
             "estimated": true,
             "us10yYieldDate": "2026-12-29",
             "us10yYieldSource": "previous-published-us10y-yield"
+          }
+        },
+        {
+          "date": "2026-12-31",
+          "pe_ttm": 26.0463,
+          "pe_forward": 23.7214,
+          "pb": 6.2751,
+          "us10y_yield": 0.035,
+          "recovery": {
+            "method": "observed-close-ratio-with-previous-published-fundamentals",
+            "anchorDate": "2026-12-30",
+            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLI?period1=1798588800&period2=1798761600&interval=1d&events=splits",
+            "estimated": true,
+            "us10yYieldDate": "2026-12-30",
+            "us10yYieldSource": "previous-published-us10y-yield"
+          },
+          "pe_ttm_estimate": {
+            "method": "dated-ttm-etf-price-carry",
+            "anchorDate": "2026-12-30",
+            "anchorPe": 26.44,
+            "anchorClose": 167.88999938964844,
+            "close": 165.38999938964844,
+            "anchorPriceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLI?period1=1798502400&period2=1798675200&interval=1d&events=splits",
+            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLI?period1=1798588800&period2=1798761600&interval=1d&events=splits"
+          },
+          "pe_forward_estimate": {
+            "method": "source-forward-price-carry",
+            "anchorDate": "2026-12-30",
+            "anchorPe": 24.08,
+            "anchorClose": 167.88999938964844,
+            "close": 165.38999938964844,
+            "anchorPriceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLI?period1=1798502400&period2=1798675200&interval=1d&events=splits",
+            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLI?period1=1798588800&period2=1798761600&interval=1d&events=splits",
+            "priceSymbol": "XLI",
+            "anchorSource": "ssga-official-latest"
           }
         }
       ]
@@ -634128,6 +634556,41 @@
             "us10yYieldDate": "2026-12-29",
             "us10yYieldSource": "previous-published-us10y-yield"
           }
+        },
+        {
+          "date": "2026-12-31",
+          "pe_ttm": 22.354,
+          "pe_forward": 16.3199,
+          "pb": 2.6586,
+          "us10y_yield": 0.035,
+          "recovery": {
+            "method": "observed-close-ratio-with-previous-published-fundamentals",
+            "anchorDate": "2026-12-30",
+            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLB?period1=1798588800&period2=1798761600&interval=1d&events=splits",
+            "estimated": true,
+            "us10yYieldDate": "2026-12-30",
+            "us10yYieldSource": "previous-published-us10y-yield"
+          },
+          "pe_ttm_estimate": {
+            "method": "dated-ttm-etf-price-carry",
+            "anchorDate": "2026-12-30",
+            "anchorPe": 22.45,
+            "anchorClose": 49.130001068115234,
+            "close": 48.91999816894531,
+            "anchorPriceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLB?period1=1798502400&period2=1798675200&interval=1d&events=splits",
+            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLB?period1=1798588800&period2=1798761600&interval=1d&events=splits"
+          },
+          "pe_forward_estimate": {
+            "method": "source-forward-price-carry",
+            "anchorDate": "2026-12-30",
+            "anchorPe": 16.39,
+            "anchorClose": 49.130001068115234,
+            "close": 48.91999816894531,
+            "anchorPriceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLB?period1=1798502400&period2=1798675200&interval=1d&events=splits",
+            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLB?period1=1798588800&period2=1798761600&interval=1d&events=splits",
+            "priceSymbol": "XLB",
+            "anchorSource": "ssga-official-latest"
+          }
         }
       ]
     },
@@ -655766,6 +656229,41 @@
             "estimated": true,
             "us10yYieldDate": "2026-12-29",
             "us10yYieldSource": "previous-published-us10y-yield"
+          }
+        },
+        {
+          "date": "2026-12-31",
+          "pe_ttm": 32.2644,
+          "pe_forward": 34.6818,
+          "pb": 2.7331,
+          "us10y_yield": 0.035,
+          "recovery": {
+            "method": "observed-close-ratio-with-previous-published-fundamentals",
+            "anchorDate": "2026-12-30",
+            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLRE?period1=1798588800&period2=1798761600&interval=1d&events=splits",
+            "estimated": true,
+            "us10yYieldDate": "2026-12-30",
+            "us10yYieldSource": "previous-published-us10y-yield"
+          },
+          "pe_ttm_estimate": {
+            "method": "dated-ttm-etf-price-carry",
+            "anchorDate": "2026-12-30",
+            "anchorPe": 32.7,
+            "anchorClose": 44.290000915527344,
+            "close": 43.70000076293945,
+            "anchorPriceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLRE?period1=1798502400&period2=1798675200&interval=1d&events=splits",
+            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLRE?period1=1798588800&period2=1798761600&interval=1d&events=splits"
+          },
+          "pe_forward_estimate": {
+            "method": "source-forward-price-carry",
+            "anchorDate": "2026-12-30",
+            "anchorPe": 35.15,
+            "anchorClose": 44.290000915527344,
+            "close": 43.70000076293945,
+            "anchorPriceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLRE?period1=1798502400&period2=1798675200&interval=1d&events=splits",
+            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLRE?period1=1798588800&period2=1798761600&interval=1d&events=splits",
+            "priceSymbol": "XLRE",
+            "anchorSource": "ssga-official-latest"
           }
         }
       ]
@@ -706080,6 +706578,41 @@
             "us10yYieldDate": "2026-12-29",
             "us10yYieldSource": "previous-published-us10y-yield"
           }
+        },
+        {
+          "date": "2026-12-31",
+          "pe_ttm": 23.9282,
+          "pe_forward": 18.4443,
+          "pb": 9.2123,
+          "us10y_yield": 0.035,
+          "recovery": {
+            "method": "observed-close-ratio-with-previous-published-fundamentals",
+            "anchorDate": "2026-12-30",
+            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLK?period1=1798588800&period2=1798761600&interval=1d&events=splits",
+            "estimated": true,
+            "us10yYieldDate": "2026-12-30",
+            "us10yYieldSource": "previous-published-us10y-yield"
+          },
+          "pe_ttm_estimate": {
+            "method": "dated-ttm-etf-price-carry",
+            "anchorDate": "2026-12-30",
+            "anchorPe": 24.26,
+            "anchorClose": 165.25,
+            "close": 162.99000549316406,
+            "anchorPriceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLK?period1=1798502400&period2=1798675200&interval=1d&events=splits",
+            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLK?period1=1798588800&period2=1798761600&interval=1d&events=splits"
+          },
+          "pe_forward_estimate": {
+            "method": "source-forward-price-carry",
+            "anchorDate": "2026-12-30",
+            "anchorPe": 18.7,
+            "anchorClose": 165.25,
+            "close": 162.99000549316406,
+            "anchorPriceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLK?period1=1798502400&period2=1798675200&interval=1d&events=splits",
+            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLK?period1=1798588800&period2=1798761600&interval=1d&events=splits",
+            "priceSymbol": "XLK",
+            "anchorSource": "ssga-official-latest"
+          }
         }
       ]
     },
@@ -745185,6 +745718,41 @@
             "estimated": true,
             "us10yYieldDate": "2026-12-29",
             "us10yYieldSource": "previous-published-us10y-yield"
+          }
+        },
+        {
+          "date": "2026-12-31",
+          "pe_ttm": 18.0491,
+          "pe_forward": 17.9202,
+          "pb": 2.1112,
+          "us10y_yield": 0.035,
+          "recovery": {
+            "method": "observed-close-ratio-with-previous-published-fundamentals",
+            "anchorDate": "2026-12-30",
+            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLU?period1=1798588800&period2=1798761600&interval=1d&events=splits",
+            "estimated": true,
+            "us10yYieldDate": "2026-12-30",
+            "us10yYieldSource": "previous-published-us10y-yield"
+          },
+          "pe_ttm_estimate": {
+            "method": "dated-ttm-etf-price-carry",
+            "anchorDate": "2026-12-30",
+            "anchorPe": 18.21,
+            "anchorClose": 43,
+            "close": 42.619998931884766,
+            "anchorPriceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLU?period1=1798502400&period2=1798675200&interval=1d&events=splits",
+            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLU?period1=1798588800&period2=1798761600&interval=1d&events=splits"
+          },
+          "pe_forward_estimate": {
+            "method": "source-forward-price-carry",
+            "anchorDate": "2026-12-30",
+            "anchorPe": 18.08,
+            "anchorClose": 43,
+            "close": 42.619998931884766,
+            "anchorPriceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLU?period1=1798502400&period2=1798675200&interval=1d&events=splits",
+            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/XLU?period1=1798588800&period2=1798761600&interval=1d&events=splits",
+            "priceSymbol": "XLU",
+            "anchorSource": "ssga-official-latest"
           }
         }
       ]
@@ -791498,6 +792066,41 @@
             "close": 105.58999633789062,
             "anchorPriceSource": "https://query1.finance.yahoo.com/v8/finance/chart/IGV?period1=1795478400&period2=1795651200&interval=1d&events=splits",
             "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/IGV?period1=1798502400&period2=1798675200&interval=1d&events=splits",
+            "priceSymbol": "IGV",
+            "anchorSource": "stockanalysis-latest"
+          }
+        },
+        {
+          "date": "2026-12-31",
+          "pe_ttm": 35.8422,
+          "pe_forward": 24.312,
+          "pb": 6.3969,
+          "us10y_yield": 0.035,
+          "recovery": {
+            "method": "observed-close-ratio-with-previous-published-fundamentals",
+            "anchorDate": "2026-12-30",
+            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/IGV?period1=1798588800&period2=1798761600&interval=1d&events=splits",
+            "estimated": true,
+            "us10yYieldDate": "2026-12-30",
+            "us10yYieldSource": "previous-published-us10y-yield"
+          },
+          "pe_ttm_estimate": {
+            "method": "dated-ttm-etf-price-carry",
+            "anchorDate": "2026-12-30",
+            "anchorPe": 36.14,
+            "anchorClose": 105.58999633789062,
+            "close": 104.72000122070312,
+            "anchorPriceSource": "https://query1.finance.yahoo.com/v8/finance/chart/IGV?period1=1798502400&period2=1798675200&interval=1d&events=splits",
+            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/IGV?period1=1798588800&period2=1798761600&interval=1d&events=splits"
+          },
+          "pe_forward_estimate": {
+            "method": "source-forward-price-carry",
+            "anchorDate": "2026-11-25",
+            "anchorPe": 22.06,
+            "anchorClose": 95.0199966430664,
+            "close": 104.72000122070312,
+            "anchorPriceSource": "https://query1.finance.yahoo.com/v8/finance/chart/IGV?period1=1795478400&period2=1795651200&interval=1d&events=splits",
+            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/IGV?period1=1798588800&period2=1798761600&interval=1d&events=splits",
             "priceSymbol": "IGV",
             "anchorSource": "stockanalysis-latest"
           }
@@ -837830,6 +838433,41 @@
             "priceSymbol": "SOXX",
             "anchorSource": "stockanalysis-latest"
           }
+        },
+        {
+          "date": "2026-12-31",
+          "pe_ttm": 31.2252,
+          "pe_forward": 13.6645,
+          "pb": 7.6094,
+          "us10y_yield": 0.035,
+          "recovery": {
+            "method": "observed-close-ratio-with-previous-published-fundamentals",
+            "anchorDate": "2026-12-30",
+            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/SOXX?period1=1798588800&period2=1798761600&interval=1d&events=splits",
+            "estimated": true,
+            "us10yYieldDate": "2026-12-30",
+            "us10yYieldSource": "previous-published-us10y-yield"
+          },
+          "pe_ttm_estimate": {
+            "method": "dated-ttm-etf-price-carry",
+            "anchorDate": "2026-12-30",
+            "anchorPe": 31.72,
+            "anchorClose": 413.46002197265625,
+            "close": 407.00999450683594,
+            "anchorPriceSource": "https://query1.finance.yahoo.com/v8/finance/chart/SOXX?period1=1798502400&period2=1798675200&interval=1d&events=splits",
+            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/SOXX?period1=1798588800&period2=1798761600&interval=1d&events=splits"
+          },
+          "pe_forward_estimate": {
+            "method": "source-forward-price-carry",
+            "anchorDate": "2026-11-25",
+            "anchorPe": 12.89,
+            "anchorClose": 383.9400100708008,
+            "close": 407.00999450683594,
+            "anchorPriceSource": "https://query1.finance.yahoo.com/v8/finance/chart/SOXX?period1=1795478400&period2=1795651200&interval=1d&events=splits",
+            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/SOXX?period1=1798588800&period2=1798761600&interval=1d&events=splits",
+            "priceSymbol": "SOXX",
+            "anchorSource": "stockanalysis-latest"
+          }
         }
       ]
     },
@@ -866605,6 +867243,41 @@
             "priceSymbol": "SMH",
             "anchorSource": "stockanalysis-latest"
           }
+        },
+        {
+          "date": "2026-12-31",
+          "pe_ttm": 21.4061,
+          "pe_forward": 12.7233,
+          "pb": 10.681494,
+          "us10y_yield": 0.035,
+          "recovery": {
+            "method": "observed-close-ratio-with-previous-published-fundamentals",
+            "anchorDate": "2026-12-30",
+            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/SMH?period1=1798588800&period2=1798761600&interval=1d&events=splits",
+            "estimated": true,
+            "us10yYieldDate": "2026-12-30",
+            "us10yYieldSource": "previous-published-us10y-yield"
+          },
+          "pe_ttm_estimate": {
+            "method": "undated-ttm-etf-price-carry",
+            "anchorDate": "2026-11-25",
+            "anchorPe": 20.98,
+            "anchorClose": 422.4599914550781,
+            "close": 431.0400085449219,
+            "anchorPriceSource": "https://query1.finance.yahoo.com/v8/finance/chart/SMH?period1=1795478400&period2=1795651200&interval=1d&events=splits",
+            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/SMH?period1=1798588800&period2=1798761600&interval=1d&events=splits"
+          },
+          "pe_forward_estimate": {
+            "method": "source-forward-price-carry",
+            "anchorDate": "2026-11-25",
+            "anchorPe": 12.47,
+            "anchorClose": 422.4599914550781,
+            "close": 431.0400085449219,
+            "anchorPriceSource": "https://query1.finance.yahoo.com/v8/finance/chart/SMH?period1=1795478400&period2=1795651200&interval=1d&events=splits",
+            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/SMH?period1=1798588800&period2=1798761600&interval=1d&events=splits",
+            "priceSymbol": "SMH",
+            "anchorSource": "stockanalysis-latest"
+          }
         }
       ]
     },
@@ -869595,6 +870268,30 @@
             "close": 37.689998626708984,
             "anchorPriceSource": "https://query1.finance.yahoo.com/v8/finance/chart/DRAM?period1=1795132800&period2=1795478400&interval=1d&events=splits",
             "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/DRAM?period1=1798502400&period2=1798675200&interval=1d&events=splits"
+          }
+        },
+        {
+          "date": "2026-12-31",
+          "pe_ttm": 6.187,
+          "pe_forward": 4.229761,
+          "pb": 3.837854,
+          "us10y_yield": 0.035,
+          "recovery": {
+            "method": "observed-close-ratio-with-previous-published-fundamentals",
+            "anchorDate": "2026-12-30",
+            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/DRAM?period1=1798588800&period2=1798761600&interval=1d&events=splits",
+            "estimated": true,
+            "us10yYieldDate": "2026-12-30",
+            "us10yYieldSource": "previous-published-us10y-yield"
+          },
+          "pe_ttm_estimate": {
+            "method": "undated-ttm-etf-price-carry",
+            "anchorDate": "2026-11-23",
+            "anchorPe": 6.56,
+            "anchorClose": 39.56999969482422,
+            "close": 37.31999969482422,
+            "anchorPriceSource": "https://query1.finance.yahoo.com/v8/finance/chart/DRAM?period1=1795132800&period2=1795478400&interval=1d&events=splits",
+            "priceSource": "https://query1.finance.yahoo.com/v8/finance/chart/DRAM?period1=1798588800&period2=1798761600&interval=1d&events=splits"
           }
         }
       ]
