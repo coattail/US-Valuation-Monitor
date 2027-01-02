@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T17:29:17.782Z",
+  "generatedAt": "2027-01-02T02:42:19.311Z",
   "symbols": {
     "DIA": [
       {
@@ -3316,6 +3316,14 @@
         "pb": 6.45,
         "source": "ishares-official-latest",
         "capturedAt": "2027-01-01T17:29:14.271Z"
+      },
+      {
+        "date": "2026-12-31",
+        "source": "ishares-official-latest",
+        "capturedAt": "2027-01-02T02:42:15.566Z",
+        "pe_ttm": 35.91,
+        "pe_forward": null,
+        "pb": 6.38
       }
     ],
     "IJH": [
@@ -4501,6 +4509,14 @@
         "pb": 2.59,
         "source": "ishares-official-latest",
         "capturedAt": "2027-01-01T17:26:07.377Z"
+      },
+      {
+        "date": "2026-12-31",
+        "source": "ishares-official-latest",
+        "capturedAt": "2027-01-02T02:42:15.566Z",
+        "pe_ttm": 21.05,
+        "pe_forward": null,
+        "pb": 2.56
       }
     ],
     "IWM": [
@@ -5684,9 +5700,14 @@
         "date": "2026-12-31",
         "pe_ttm": 22.65,
         "pe_forward": 20.13,
-        "pb": null,
+        "pb": 1.9,
         "source": "wsj-latest",
-        "capturedAt": "2027-01-01T17:25:37.078Z"
+        "capturedAt": "2027-01-02T02:42:15.566Z",
+        "metricSources": {
+          "pe_ttm": "wsj-latest",
+          "pe_forward": "wsj-latest",
+          "pb": "ishares-official-latest"
+        }
       }
     ],
     "QQQ": [
@@ -7732,6 +7753,14 @@
         "pb": 7.73,
         "source": "ishares-official-latest",
         "capturedAt": "2027-01-01T17:29:15.782Z"
+      },
+      {
+        "date": "2026-12-31",
+        "source": "ishares-official-latest",
+        "capturedAt": "2027-01-02T02:42:15.566Z",
+        "pe_ttm": 32,
+        "pe_forward": null,
+        "pb": 7.65
       }
     ],
     "SPY": [
@@ -9207,6 +9236,14 @@
         "pb": 4.84,
         "source": "ishares-official-latest",
         "capturedAt": "2027-01-01T17:26:37.561Z"
+      },
+      {
+        "date": "2026-12-31",
+        "source": "ishares-official-latest",
+        "capturedAt": "2027-01-02T02:42:15.566Z",
+        "pe_ttm": 26.12,
+        "pe_forward": null,
+        "pb": 4.75
       }
     ],
     "XLB": [
